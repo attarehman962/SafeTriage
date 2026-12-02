@@ -1,0 +1,67 @@
+name: safetriage
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-safetriage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-safetriage}
+      POSTGRES_DB: ${POSTGRES_DB:-safetriage}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        INSTALL_SEMGREP: ${INSTALL_SEMGREP:-true}
+        INSTALL_ML_EXTRAS: ${INSTALL_ML_EXTRAS:-false}
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-safetriage}:${POSTGRES_PASSWORD:-safetriage}@db:5432/${POSTGRES_DB:-safetriage}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      SCANNERS: ${SCANNERS:-bandit,semgrep,builtin}
+      DEFAULT_ALPHA: ${DEFAULT_ALPHA:-0.05}
+      SYNTH_PER_TEMPLATE: ${SYNTH_PER_TEMPLATE:-12}
+      MODEL_BACKEND: ${MODEL_BACKEND:-tfidf}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-25}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - safetriage-data:/data
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+      NEXT_PUBLIC_API_DOCS_URL: http://localhost:${BACKEND_PORT:-8000}/docs
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Optional local LLM teacher for distillation: `make distill`
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["teacher"]
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+
+volumes:
+  pgdata:
+  safetriage-data:
+  ollama:

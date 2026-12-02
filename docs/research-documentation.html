@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeTriage — Research Documentation</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  :root{--ink:#13171F;--muted:#4A5260;--line:#DDD9CE;--bg:#F4F2EC;--card:#FBFAF6;--blue:#3E5BD8;--orange:#B24A12;--green:#1F6B3A;--sand:#E9E6DD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Georgia,"Times New Roman",serif}
+  .page{max-width:920px;margin:0 auto;background:#FDFCF9;padding:56px 64px 80px;box-shadow:0 0 0 1px var(--line)}
+  h1,h2,h3,.sans,th,.kicker,.toc,.tag{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+  h1{font-size:42px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+  h2{font-size:24px;margin:48px 0 12px;padding-top:18px;border-top:2px solid var(--ink);letter-spacing:-.01em}
+  h2 .n{color:var(--blue);margin-right:8px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p{margin:0 0 13px;text-align:justify;hyphens:auto}
+  a{color:var(--blue)}
+  code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+  ul,ol{margin:0 0 14px;padding-left:24px}
+  li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--sand);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.hl td{background:#E3EFE7}
+  .caption{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--muted);margin:4px 0 18px}
+  .box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0}
+  .box p:last-child{margin-bottom:0}
+  .warn{border-left-color:var(--orange)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .used{background:#E3EFE7;color:var(--green)}
+  .opt{background:#E8ECFB;color:#2A3F99}
+  .no{background:var(--sand);color:var(--muted)}
+  .ver{background:#E3EFE7;color:var(--green)}
+  .hyp{background:#FFF3DF;color:#8A4B00}
+  .title-page{min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:28px;margin-bottom:12px}
+  .kicker{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .subtitle{font-size:21px;line-height:1.4;color:var(--muted);margin:0 0 30px;text-align:left}
+  .team{width:auto;min-width:420px}
+  .team td{font-size:16px;padding:10px 14px}
+  .meta{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;color:var(--muted);line-height:1.8}
+  .toc{font-size:15px;columns:2;padding-left:20px}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:10px 14px 10px 52px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+  .steps li::before{content:counter(s);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:700 13px/26px -apple-system,Segoe UI,Arial,sans-serif;text-align:center}
+  .refs li{font-size:14px;margin:6px 0;text-align:left}
+  @media print{body{background:#fff}.page{box-shadow:none;padding:0;max-width:none}h2{break-after:avoid}table,.box,.steps li{break-inside:avoid}.title-page{min-height:auto;break-after:page}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ================================================= TITLE -->
+<section class="title-page">
+  <div>
+    <div class="kicker">Research Documentation · AI Product Innovation and Research Gap Discovery</div>
+    <h1 style="margin-top:28px">SafeTriage</h1>
+    <p class="subtitle">The research behind the project: foundational papers, market and literature review, gap analysis, idea selection, novelty check and experimental findings</p>
+  </div>
+  <div>
+    <table class="team">
+      <tr><th>Name</th><th>Roll No.</th></tr>
+      <tr><td>Atta Ur Rehman</td><td>22P-9236</td></tr>
+      <tr><td>Asim Shakeel</td><td>22P-9229</td></tr>
+    </table>
+    <p class="meta" style="margin-top:22px">
+      Department of Software Engineering<br>
+      National University of Computer and Emerging Sciences (FAST-NUCES), Peshawar Campus<br>
+      Course: Natural Language Processing (NLP) · Instructor: Shahzeb Khan<br>
+      December 2026
+    </p>
+  </div>
+</section>
+
+<h3 class="sans">Contents</h3>
+<ol class="toc">
+  <li><a href="#brief">The research brief and our approach</a></li>
+  <li><a href="#papers">Review of the 16 foundational papers</a></li>
+  <li><a href="#landscape">Existing products and research</a></li>
+  <li><a href="#gap">Problem evidence and research gap</a></li>
+  <li><a href="#ideas">Ideas considered and ranking</a></li>
+  <li><a href="#novelty">Novelty investigation</a></li>
+  <li><a href="#rq">Research questions and hypotheses</a></li>
+  <li><a href="#decisions">Method choices and their justification</a></li>
+  <li><a href="#findings">Experimental findings</a></li>
+  <li><a href="#insights">Research insights</a></li>
+  <li><a href="#open">Open questions and future research</a></li>
+  <li><a href="#refs">References</a></li>
+</ol>
+
+<!-- ================================================= 1 -->
+<h2 id="brief"><span class="n">1</span>The research brief and our approach</h2>
+<h3>1.1 What we were asked to do</h3>
+<p>The brief asked us to act as AI researchers and product innovators: study 16 landmark deep-learning papers (from the perceptron to Mamba), survey existing AI-powered software products, find real limitations in them, connect those limitations to research ideas, generate and rank project ideas on a 100-point rubric, check their novelty, and design a project that can be built, benchmarked against existing solutions, and published or released as open source. Its central instruction was to solve a real problem rather than invent a neural network for its own sake.</p>
+
+<h3>1.2 Feasibility assessment of the brief</h3>
+<p>Before starting, we assessed whether the brief could be carried out as written. The goal (a buildable, measurable project) was realistic, but the requested breadth was not: 20 products × 10 questions, 15 opportunities, 15 ideas × 19 fields, a novelty check for each, and 5 full plans amount to roughly 500 separate claims, each meant to be verified. At that scale the evidence quickly turns into guesswork, which the brief itself forbids (“never invent weaknesses”). We identified four further issues:</p>
+<ul>
+  <li>Requiring a link from every one of the 16 papers to a product gap invites forced connections. Most of the papers are history for a 2026 product built on pretrained Transformers.</li>
+  <li>Closed commercial products (for example Grammarly, Copilot, DeepL) cannot be benchmarked reproducibly, so experiments should use open-source baselines and public benchmarks.</li>
+  <li>With 20 of 100 points for novelty, honest student ideas will usually be “new combination” rather than “unexplored”, which the rubric penalises.</li>
+  <li>A patent search adds cost but little value at this stage.</li>
+</ul>
+<div class="box">
+<p><b>Decision.</b> We kept the brief’s goals but changed its shape: go deep in one domain where we already have experience (security tooling), compare a smaller set of ideas with real evidence, and spend the saved effort on building and measuring one project properly.</p>
+</div>
+
+<h3>1.3 Research process</h3>
+<ol class="steps">
+  <li><b>Brief and papers.</b> Read the brief and the summary of the 16 papers; decided which papers could realistically matter for a 2026 product.</li>
+  <li><b>Landscape search.</b> Web and literature search on SAST false positives, LLM-based triage, distillation, log anomaly detection with Mamba, and Roman Urdu transliteration.</li>
+  <li><b>Gap analysis.</b> Recorded verified limitations of existing tools and research, separating verified facts from hypotheses.</li>
+  <li><b>Idea shortlist.</b> Five candidate projects scored on the brief’s 100-point rubric.</li>
+  <li><b>Novelty check.</b> Searched for the closest existing work to the winning idea and classified its novelty honestly.</li>
+  <li><b>Proposal.</b> Wrote a preliminary proposal with research questions, design, datasets, ablations and a timeline (<code>docs/proposal.html</code>).</li>
+  <li><b>Build and experiment.</b> Implemented SafeTriage and ran the experiments that answer the research questions.</li>
+</ol>
+
+<!-- ================================================= 2 -->
+<h2 id="papers"><span class="n">2</span>Review of the 16 foundational papers</h2>
+<p>For each paper we recorded the core idea and asked whether it shapes a design decision in a buildable 2026 product. The status column states what the final implementation actually uses.</p>
+<table>
+<tr><th>Paper</th><th>Core idea</th><th>Role in SafeTriage</th><th>Status</th></tr>
+<tr><td>Perceptron (Rosenblatt, 1958)</td><td>Learning machine whose connections are strengthened by reinforcement</td><td>Default classifier is logistic regression, a single sigmoid unit in this family</td><td><span class="tag used">Used (limited)</span></td></tr>
+<tr><td>MLP / backpropagation (Rumelhart et al., 1986)</td><td>Chain-rule gradients make hidden layers trainable</td><td>Trains the optional CodeBERT student. The default model uses a convex solver instead</td><td><span class="tag opt">Optional</span></td></tr>
+<tr><td>CNN / LeNet-5 (LeCun et al., 1998)</td><td>Local receptive fields, shared weights, subsampling</td><td>Designed for images; no fit for this task</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>ResNet (He et al., 2015)</td><td>Residual shortcut connections enable very deep nets</td><td>Present inside every Transformer layer, but not a design choice we make</td><td><span class="tag no">Background</span></td></tr>
+<tr><td>word2vec (Mikolov et al., 2013)</td><td>Cheap learned word vectors (CBOW, skip-gram)</td><td>Considered for code-token features; we chose TF-IDF n-grams for explainability and size</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>RNN (Elman, 1990)</td><td>Context units give the network memory</td><td>Planned as a baseline, not built</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>LSTM (Hochreiter &amp; Schmidhuber, 1997)</td><td>Gated memory cells bridge long time lags</td><td>A BiLSTM baseline (ablation A8) was planned but not built</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>GRU / encoder-decoder (Cho et al., 2014)</td><td>Encoder-decoder RNN; introduces the GRU</td><td>No sequence-to-sequence step in the design</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>Seq2Seq (Sutskever et al., 2014)</td><td>LSTM encoder + LSTM decoder for translation</td><td>No generation step in the decision path</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>Attention (Bahdanau et al., 2014)</td><td>Decoder softly searches the source</td><td>Considered for explanations; we used per-line linear contributions instead</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>Self-attention (Lin et al., 2017)</td><td>2-D attention matrix embedding, interpretable rows</td><td>Proposed for attention-based explanations; not implemented</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>Transformer (Vaswani et al., 2017)</td><td>Encoder-decoder from attention alone</td><td>Architecture of the optional CodeBERT student and of the LLM teacher</td><td><span class="tag opt">Optional</span></td></tr>
+<tr><td>Mixture-of-Experts (Shazeer et al., 2017)</td><td>Gating network routes inputs to a few experts</td><td>Proposed an MoE teacher to cut labelling cost; the default teacher is not MoE</td><td><span class="tag no">Not used</span></td></tr>
+<tr><td>BERT (Devlin et al., 2018)</td><td>Bidirectional pretraining, then fine-tune with one output layer</td><td>Exact recipe of the optional CodeBERT student</td><td><span class="tag opt">Optional</span></td></tr>
+<tr><td>GPT (Radford et al., 2018)</td><td>Generative pretraining of a Transformer decoder</td><td>Optional local LLM teacher that labels training alerts (distillation)</td><td><span class="tag opt">Optional</span></td></tr>
+<tr><td>Mamba (Gu &amp; Dao, 2023)</td><td>Selective state spaces, linear-time sequence modelling</td><td>Studied for the log-anomaly idea (rejected: benchmarks saturated, existing product)</td><td><span class="tag no">Not used</span></td></tr>
+</table>
+<p class="caption">Table 1. Following the brief’s rule “do not force all 16 papers into one solution”, papers are used only where they shape a real decision.</p>
+
+<!-- ================================================= 3 -->
+<h2 id="landscape"><span class="n">3</span>Existing products and research</h2>
+<p>We focused the landscape study on security tooling, specifically tools and research that filter false positives from static analysis. Each entry was checked against its source.</p>
+<table>
+<tr><th>System</th><th>Type</th><th>What it does</th><th>Limitation relevant to us</th></tr>
+<tr><td>Semgrep Assistant (Multimodal)</td><td>Commercial</td><td>LLM + retrieval triage of Semgrep findings; filters about 20% of findings as noise; hidden, not closed [5][6]</td><td>Cloud-based. Its first version agreed with security researchers on false positives only 25% of the time [6]</td></tr>
+<tr><td>Datadog SAST false-positive filtering</td><td>Commercial</td><td>LLM classification of findings as likely true or false positives [7]</td><td>Cloud, tied to the Datadog platform</td></tr>
+<tr><td>Red Hat SastAI (with NVIDIA)</td><td>Industry workflow</td><td>Agentic multi-stage investigation; library of patterns learned from analyst justifications [8]</td><td>Heavy pipeline; no published bound on hiding real vulnerabilities</td></tr>
+<tr><td>Sifting the Noise (2026)</td><td>Research</td><td>Compares LLM agent frameworks on OWASP Benchmark (Java), Vul4J and OSS-Fuzz [1]</td><td>Best setup mislabelled about 22% of true positives; cost $0.003–$0.187 per alert; non-deterministic</td></tr>
+<tr><td>Wagner et al. (IEEE ISI 2025)</td><td>Research</td><td>LLM filtering of OWASP Benchmark findings while trying to keep all true positives; best single LLM removed 33.85% of false positives with no miss [2]</td><td>Zero misses was observed on one dataset, not guaranteed</td></tr>
+<tr><td>ZeroFalse (2025)</td><td>Research</td><td>Flow traces and CWE-specific knowledge added to CodeQL alerts [9]</td><td>Large LLMs; no recall guarantee</td></tr>
+<tr><td>LLM4FPM (2024)</td><td>Research</td><td>Code slicing with a lightweight open-source LLM; about 4.7 s per warning on Juliet [10]</td><td>C/C++; no guarantee</td></tr>
+<tr><td>IRIS (ICLR 2025)</td><td>Research, open source</td><td>LLM infers taint specifications for CodeQL; 55 vs 27 vulnerabilities found on CWE-Bench-Java [11]</td><td>Java; detection rather than triage</td></tr>
+<tr><td>SAST-Genius (2025)</td><td>Research</td><td>Semgrep + fine-tuned LLM; precision 89.5% vs 35.7% for Semgrep alone [4]</td><td>No guarantee; not offline</td></tr>
+<tr><td>IntelliSA (2026)</td><td>Research</td><td>Distils a large LLM teacher into a CodeT5p-220M student for infrastructure-as-code smells [3]</td><td>Closest design to ours; recall fell from 94% to 85% on one tool, with no bound</td></tr>
+<tr><td>FP-Predictor (STATIC ’26)</td><td>Research</td><td>Graph neural network on code property graphs for crypto-misuse reports [14]</td><td>Narrow domain</td></tr>
+</table>
+<p class="caption">Table 2. Closest products and research to SafeTriage.</p>
+
+<h3>3.1 Datasets and benchmarks found</h3>
+<ul>
+  <li><b>OWASP Benchmark</b> (Java v1.2, 2,740 cases; Python v0.1). Every test case is a real vulnerability or a false positive, listed in an expected-results file [17].</li>
+  <li><b>BenchProctor</b> (November 2026): 2,142 balanced cases across 11 languages under Apache-2.0, released after an earlier corpus was withdrawn for label problems [19].</li>
+  <li><b>CVE-fix datasets</b> (such as CVEfixes): real vulnerable and fixed code, useful for mining weakly labelled real-world alerts.</li>
+</ul>
+
+<!-- ================================================= 4 -->
+<h2 id="gap"><span class="n">4</span>Problem evidence and research gap</h2>
+<table>
+<tr><th>Finding</th><th>Evidence</th><th>Status</th></tr>
+<tr><td>LLM triage silently hides real vulnerabilities</td><td>About 22% of true positives mislabelled in the best agent setup, worse for cryptography and policy CWEs [1]</td><td><span class="tag ver">Verified</span></td></tr>
+<tr><td>Agentic triage is costly and non-deterministic</td><td>$0.003–$0.187 per alert; outputs vary even at temperature 0 [1]</td><td><span class="tag ver">Verified</span></td></tr>
+<tr><td>Cloud triage raises data-governance concerns</td><td>Motivation for local distillation in IntelliSA [3]; Semgrep and Datadog run in the cloud [5][7]</td><td><span class="tag ver">Verified</span></td></tr>
+<tr><td>Distilled local models lose recall without a bound</td><td>IntelliSA recall 94% → 85% after filtering [3]</td><td><span class="tag ver">Verified</span></td></tr>
+<tr><td>Python is less studied than Java and C</td><td>Most evaluations use OWASP Java, Vul4J, Juliet or OSS-Fuzz [1][10][11]; OWASP Benchmark for Python is at v0.1 [17]</td><td><span class="tag ver">Verified</span></td></tr>
+<tr><td>No triage method bounds hidden real vulnerabilities</td><td>Not found in our searches of research and products</td><td><span class="tag hyp">Needs focused check</span></td></tr>
+</table>
+<div class="box">
+<p><b>Research gap.</b> No method we found lets a team set a dial such as “hide at most 2% of real vulnerabilities” and receive a statistical guarantee that the filter respects it, or studies whether such a guarantee survives when the tool moves to new code.</p>
+</div>
+<p><b>Affected users:</b> small and medium development teams running free SAST tools in CI; teams that cannot send code to cloud LLMs (regulated industries, client work); security reviewers who must justify suppressions to auditors.</p>
+
+<!-- ================================================= 5 -->
+<h2 id="ideas"><span class="n">5</span>Ideas considered and ranking</h2>
+<table>
+<tr><th>#</th><th>Idea</th><th class="n">Novelty /20</th><th class="n">Useful /20</th><th class="n">Feasible /15</th><th class="n">Measurable /15</th><th class="n">Publish /10</th><th class="n">Afford /10</th><th class="n">Commercial /10</th><th class="n">Total</th></tr>
+<tr class="hl"><td>1</td><td><b>SafeTriage</b>: local, risk-bounded SAST false-positive filter</td><td class="n">14</td><td class="n">17</td><td class="n">12</td><td class="n">14</td><td class="n">8</td><td class="n">9</td><td class="n">6</td><td class="n"><b>80</b></td></tr>
+<tr><td>2</td><td>Roman Urdu ⇄ Urdu writing assistant</td><td class="n">9</td><td class="n">16</td><td class="n">12</td><td class="n">9</td><td class="n">5</td><td class="n">9</td><td class="n">7</td><td class="n">67</td></tr>
+<tr><td>3</td><td>Agentic cloud-LLM triage reproduced for Python</td><td class="n">8</td><td class="n">14</td><td class="n">11</td><td class="n">12</td><td class="n">6</td><td class="n">4</td><td class="n">4</td><td class="n">59</td></tr>
+<tr><td>4</td><td>Mamba-based log anomaly detector for small SOCs</td><td class="n">7</td><td class="n">13</td><td class="n">11</td><td class="n">8</td><td class="n">5</td><td class="n">8</td><td class="n">5</td><td class="n">57</td></tr>
+<tr><td>5</td><td>KEV exploitation predictor, version 2</td><td class="n">4</td><td class="n">12</td><td class="n">14</td><td class="n">10</td><td class="n">3</td><td class="n">10</td><td class="n">3</td><td class="n">56</td></tr>
+</table>
+<p class="caption">Table 3. Scores are judgements from the evidence gathered, using the brief’s 100-point rubric.</p>
+<h3>Why the other ideas ranked lower</h3>
+<ul>
+  <li><b>Roman Urdu assistant.</b> A real, underserved need: Roman Urdu has no standard spelling, which hurts LLM translation [16]. But a 2025 Transformer model already reaches about 96–97 character-BLEU on Roman Urdu ⇄ Urdu transliteration [15], leaving little measurable headroom. Its value would come from product design, not research.</li>
+  <li><b>Agentic triage for Python.</b> Mostly a replication of [1] on a new language; expensive per alert and not new.</li>
+  <li><b>Mamba log anomaly detection.</b> Datadog already runs a Mamba-based model pretrained on very large volumes of security events [12], and academic work reports F1 of 0.987 on the BGL benchmark [13], so the benchmarks are close to saturated.</li>
+  <li><b>KEV predictor v2.</b> Crowded area (exploit-prediction scoring already exists) and an extension of earlier coursework, so novelty is low.</li>
+</ul>
+<h3>Best idea per goal</h3>
+<table>
+<tr><th>Goal</th><th>Pick</th><th>Reason</th></tr>
+<tr><td>University software project</td><td>SafeTriage</td><td>Full stack plus real ML and a public benchmark to score against</td></tr>
+<tr><td>Research publication</td><td>SafeTriage</td><td>Clear research question with ablations; fits a workshop venue</td></tr>
+<tr><td>Open-source product</td><td>SafeTriage</td><td>Free and offline, unlike cloud alternatives; SARIF output works with existing tools</td></tr>
+<tr><td>Startup</td><td>Roman Urdu assistant (after validating demand) or SafeTriage (open-core)</td><td>Roman Urdu has a local market; SafeTriage competes with funded vendors</td></tr>
+</table>
+
+<!-- ================================================= 6 -->
+<h2 id="novelty"><span class="n">6</span>Novelty investigation</h2>
+<p>Using LLMs or distilled models to filter SAST false positives is well explored (Table 2), so the components of SafeTriage are not new. What we did not find in research or products is (a) a SAST triage method with a statistical upper bound on hidden real vulnerabilities, and (b) a study of whether such a bound holds when the tool moves to a new codebase.</p>
+<div class="box warn">
+<p><b>Classification:</b> a <i>new combination of established techniques</i> (evidence extraction + NLP classifier + conformal risk control), plus a research question that appears unexplored on the evidence so far. Before claiming novelty in a paper, a focused search should be run on Google Scholar and in ICSE, FSE and USENIX Security proceedings for “conformal” combined with “static analysis” or “warning”.</p>
+</div>
+
+<!-- ================================================= 7 -->
+<h2 id="rq"><span class="n">7</span>Research questions and hypotheses</h2>
+<table>
+<tr><th>RQ</th><th>Question</th><th>Hypothesis before experiments</th></tr>
+<tr><td>RQ1</td><td>How much of a large LLM teacher’s accuracy does a small student keep when trained on teacher labels?</td><td>Most of it, at a fraction of the cost (IntelliSA reports a student beating the best LLM on IaC [3])</td></tr>
+<tr><td>RQ2</td><td>With conformal risk control, does the share of hidden real vulnerabilities stay below α, and how many false positives are still removed?</td><td>Yes, if calibration and test data are exchangeable</td></tr>
+<tr><td>RQ3</td><td>Does the bound hold on code not seen in calibration, and how many local labels restore it?</td><td>It breaks without local data and recovers with a small number of local labels</td></tr>
+<tr><td>RQ4</td><td>How much does code context (full evidence vs alert line only) contribute?</td><td>Context improves false-positive removal at the same risk</td></tr>
+</table>
+
+<!-- ================================================= 8 -->
+<h2 id="decisions"><span class="n">8</span>Method choices and their justification</h2>
+<table>
+<tr><th>Decision</th><th>Reason from the research</th></tr>
+<tr><td>Conformal risk control for the threshold</td><td>Gives a distribution-free bound on the expected value of a monotone loss [18]; fits “share of real vulnerabilities suppressed” directly; no retraining needed</td></tr>
+<tr><td>Start with TF-IDF + logistic regression, not a large model</td><td>Cheap, runs on a CPU, explainable; isolates the effect of evidence and calibration from model size, as the brief asked (“prove the improvement is not just a bigger model”)</td></tr>
+<tr><td>AST-based evidence bundle (slice, guards, constants, helpers)</td><td>Prior work shows code context and slicing improve LLM triage [8][9][10]; we tested this directly (RQ4)</td></tr>
+<tr><td>Strip comments before scoring</td><td>LLM triage is exposed to misleading or adversarial comments; removing them closes that channel</td></tr>
+<tr><td>Synthetic OWASP-style dataset</td><td>OWASP Benchmark’s TP/FP-by-construction design [17] gives exact labels; Python v0.1 was too small to rely on alone</td></tr>
+<tr><td>Calibrate on ground truth even when training on teacher labels</td><td>Keeps the guarantee valid when the teacher is wrong; teacher errors can only reduce usefulness</td></tr>
+<tr><td>Local, offline deployment</td><td>Answers the data-governance gap of cloud tools [3][5][7]</td></tr>
+</table>
+
+<!-- ================================================= 9 -->
+<h2 id="findings"><span class="n">9</span>Experimental findings</h2>
+<p>All experiments used SafeTriage-Synth: 2,268 labelled alerts from 63 templates across 10 vulnerability types and three frameworks (Flask, Django, FastAPI), with the built-in scanner. Splits were grouped by test case to avoid leakage.</p>
+<table>
+<tr><th>RQ</th><th>Experiment</th><th>Result</th><th>Answer</th></tr>
+<tr><td>RQ2</td><td>100 random resplits, α = 1%, 2%, 5%, 10%</td><td>Mean real vulnerabilities hidden 0.33%, 0.58%, 0.93%, 1.55%; about 100% of false positives removed</td><td>Bound holds in-distribution</td></tr>
+<tr><td>RQ4</td><td>Alert line only vs full evidence, α = 5%</td><td>84.3% vs 100% of false positives removed (real hidden 1.84% vs 0.46%)</td><td>Context clearly helps</td></tr>
+<tr><td>RQ3</td><td>Held-out framework, no recalibration</td><td>9.7% (Django), 30.0% (FastAPI), 10.3% (Flask) real hidden at α = 5%, although AUC stayed ≈ 1.0</td><td>Bound breaks under shift</td></tr>
+<tr><td>RQ3</td><td>Held-out framework + 100 local labels</td><td>1.6%, 2.3%, 1.6% real hidden; false-positive removal 98.9–99.2%</td><td>Recalibration restores it</td></tr>
+<tr><td>—</td><td>Held-out code patterns (whole templates)</td><td>AUC 0.41–0.51; 29–66% real hidden</td><td>Model does not generalise to unseen patterns</td></tr>
+<tr><td>RQ1 (prelim.)</td><td>Simulated teacher with 10% random label noise (88.5% agreement)</td><td>False-positive removal fell to 83.5–99.2%; mean real hidden still below α (3.96% at α = 5%)</td><td>Noise lowers usefulness, not safety</td></tr>
+<tr><td>—</td><td>Misleading “# safe” comment on 217 real vulnerabilities</td><td>Maximum score change 0.0; none newly suppressed</td><td>Comment stripping works</td></tr>
+</table>
+<p class="caption">Table 4. Summary of findings. Full tables are in the project report.</p>
+
+<!-- ================================================= 10 -->
+<h2 id="insights"><span class="n">10</span>Research insights</h2>
+<ol>
+  <li><b>Ranking is not calibration.</b> A model can rank alerts almost perfectly on new code (AUC ≈ 1.0) while its threshold no longer means what it meant. Any triage tool that reports accuracy alone hides this risk. This is the strongest argument for a guarantee plus local recalibration.</li>
+  <li><b>About 100 local labels were enough to restore the bound</b> in our experiments, because at α = 5% the local set needs at least 19 real vulnerabilities to be used on its own.</li>
+  <li><b>Shortcut learning is visible in the features.</b> Influential n-grams include genuine sanitisation signals (<code>if not</code>, <code>escape</code>) but also template artefacts such as <code>400</code> from <code>abort(400)</code>. This explains the near-chance result on unseen patterns and is a warning for any synthetic training data.</li>
+  <li><b>Label noise and safety separate cleanly.</b> Because calibration uses ground truth, noisy teacher labels reduce the number of false positives removed but did not break the bound in our simulation.</li>
+  <li><b>Evidence beats the alert line.</b> Giving the model the data-flow slice, guards and constants raised false-positive removal from 84% to 100% at the same risk, supporting the context-focused approaches in the literature.</li>
+</ol>
+
+<!-- ================================================= 11 -->
+<h2 id="open"><span class="n">11</span>Open questions and future research</h2>
+<ul>
+  <li><b>Real-world validation</b> on OWASP Benchmark for Python, BenchProctor and hand-labelled alerts from open-source Python web applications, with Bandit and Semgrep enabled.</li>
+  <li><b>Generalisation to unseen patterns</b> with a fine-tuned pretrained code model (CodeBERT) and distillation from a real local LLM teacher; this is also the proper test of RQ1.</li>
+  <li><b>Recalibration under realistic feedback:</b> developer labels are not random samples, so methods for weighted or active calibration should be studied.</li>
+  <li><b>Coverage:</b> cross-file data flow, more vulnerability categories, and other languages (JavaScript/TypeScript, then Java for direct comparison with prior work).</li>
+  <li><b>Focused novelty search</b> in software-engineering and security venues before submitting a paper.</li>
+</ul>
+
+<!-- ================================================= REFS -->
+<h2 id="refs">References</h2>
+<h3>Research and products</h3>
+<ol class="refs">
+  <li>“Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering,” arXiv:2601.22952, 2026. <a href="https://arxiv.org/abs/2601.22952">arxiv.org/abs/2601.22952</a></li>
+  <li>Wagner et al., “Towards Effective Complementary Security Analysis using Large Language Models,” IEEE ISI 2025. <a href="https://arxiv.org/abs/2506.16899">arxiv.org/abs/2506.16899</a></li>
+  <li>“IntelliSA: An Intelligent Static Analyzer for IaC Security Smell Detection Using Symbolic Rules and Neural Inference,” 2026. <a href="https://arxiv.org/abs/2601.14595">arxiv.org/abs/2601.14595</a></li>
+  <li>“LLM-Driven SAST-Genius: A Hybrid Static Analysis Framework,” 2025. <a href="https://arxiv.org/abs/2509.15433">arxiv.org/abs/2509.15433</a></li>
+  <li>Semgrep, “Announcing AI noise filtering and triage memories,” 2025. <a href="https://semgrep.dev/blog/2025/announcing-ai-noise-filtering-and-triage-memories">semgrep.dev</a></li>
+  <li>Semgrep, “How we built an AppSec AI that security researchers agree with 96% of the time,” 2025. <a href="https://semgrep.dev/blog/2025/building-an-appsec-ai-that-security-researchers-agree-with-96-of-the-time/">semgrep.dev</a></li>
+  <li>Datadog, “Using LLMs to filter out false positives from static code analysis.” <a href="https://www.datadoghq.com/blog/using-llms-to-filter-out-false-positives/">datadoghq.com</a></li>
+  <li>Red Hat Developer, “Automating false positive identification in SAST using generative AI,” June 2026. <a href="https://developers.redhat.com/articles/2026/06/24/harvesting-security-logic-llm">developers.redhat.com</a></li>
+  <li>Iranmanesh et al., “ZeroFalse: Improving Precision in Static Analysis with LLMs,” 2025. <a href="https://arxiv.org/abs/2510.02534">arxiv.org/abs/2510.02534</a></li>
+  <li>“Utilizing Precise and Complete Code Context to Guide LLM in Automatic False Positive Mitigation” (LLM4FPM), 2024. <a href="https://arxiv.org/abs/2411.03079">arxiv.org/abs/2411.03079</a></li>
+  <li>Li, Dutta, Naik, “IRIS: LLM-Assisted Static Analysis for Detecting Security Vulnerabilities,” ICLR 2025. <a href="https://github.com/iris-sast/iris">github.com/iris-sast/iris</a></li>
+  <li>Datadog, “AI security detection pipeline.” <a href="https://datadoghq.com/blog/ai/ai-security-detection-pipeline">datadoghq.com</a></li>
+  <li>“GPU-Accelerated Parallel Mamba with Retrieval-Augmentation for Linear-Complexity Log Anomaly Detection,” ICAACE 2026. <a href="https://pure.bit.edu.cn/en/publications/gpu-accelerated-parallel-mamba-with-retrieval-augmentation-for-li/">pure.bit.edu.cn</a></li>
+  <li>Ohlmer et al., “FP-Predictor – False Positive Prediction for Static Analysis Reports,” STATIC ’26. <a href="https://arxiv.org/abs/2603.10558">arxiv.org/abs/2603.10558</a></li>
+  <li>Butt, Varanasi, Neumann, “Low-Resource Transliteration for Roman-Urdu and Urdu Using Transformer-Based Models,” LoResMT 2025. <a href="https://arxiv.org/abs/2503.21530">arxiv.org/abs/2503.21530</a></li>
+  <li>Khan &amp; Akter, “Evaluating Large Language Models on Urdu Idiom Translation,” 2025. <a href="https://arxiv.org/abs/2510.17460">arxiv.org/abs/2510.17460</a></li>
+  <li>OWASP Benchmark Project. <a href="https://owasp.org/www-project-benchmark/">owasp.org/www-project-benchmark</a>; Benchmark for Python: <a href="https://github.com/AppSec-Tool-Benchmarking/OWASP-BenchmarkPython">github.com</a></li>
+  <li>Angelopoulos et al., “Conformal Risk Control,” ICLR 2024. <a href="https://arxiv.org/abs/2208.02814">arxiv.org/abs/2208.02814</a></li>
+  <li>BenchProctor release announcement, oss-security mailing list, 16 November 2026. <a href="https://www.openwall.com/lists/oss-security/2026/11/16/5">openwall.com</a></li>
+  <li>Feng et al., “CodeBERT: A Pre-Trained Model for Programming and Natural Languages,” Findings of EMNLP 2020. <a href="https://arxiv.org/abs/2002.08155">arxiv.org/abs/2002.08155</a></li>
+  <li>Hinton, Vinyals, Dean, “Distilling the Knowledge in a Neural Network,” 2015. <a href="https://arxiv.org/abs/1503.02531">arxiv.org/abs/1503.02531</a></li>
+</ol>
+<h3>The 16 foundational papers</h3>
+<ol class="refs">
+  <li>Rosenblatt, “The Perceptron,” Psychological Review, 1958.</li>
+  <li>Rumelhart, Hinton, Williams, “Learning Representations by Back-propagating Errors,” Nature, 1986.</li>
+  <li>LeCun et al., “Gradient-Based Learning Applied to Document Recognition,” Proc. IEEE, 1998.</li>
+  <li>He et al., “Deep Residual Learning for Image Recognition,” 2015. <a href="https://arxiv.org/abs/1512.03385">arxiv.org/abs/1512.03385</a></li>
+  <li>Mikolov et al., “Efficient Estimation of Word Representations in Vector Space,” 2013. <a href="https://arxiv.org/abs/1301.3781">arxiv.org/abs/1301.3781</a></li>
+  <li>Elman, “Finding Structure in Time,” Cognitive Science, 1990.</li>
+  <li>Hochreiter &amp; Schmidhuber, “Long Short-Term Memory,” Neural Computation, 1997.</li>
+  <li>Cho et al., “Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation,” 2014. <a href="https://arxiv.org/abs/1406.1078">arxiv.org/abs/1406.1078</a></li>
+  <li>Sutskever, Vinyals, Le, “Sequence to Sequence Learning with Neural Networks,” 2014. <a href="https://arxiv.org/abs/1409.3215">arxiv.org/abs/1409.3215</a></li>
+  <li>Bahdanau, Cho, Bengio, “Neural Machine Translation by Jointly Learning to Align and Translate,” 2014. <a href="https://arxiv.org/abs/1409.0473">arxiv.org/abs/1409.0473</a></li>
+  <li>Lin et al., “A Structured Self-Attentive Sentence Embedding,” 2017. <a href="https://arxiv.org/abs/1703.03130">arxiv.org/abs/1703.03130</a></li>
+  <li>Vaswani et al., “Attention Is All You Need,” 2017. <a href="https://arxiv.org/abs/1706.03762">arxiv.org/abs/1706.03762</a></li>
+  <li>Shazeer et al., “Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer,” 2017. <a href="https://arxiv.org/abs/1701.06538">arxiv.org/abs/1701.06538</a></li>
+  <li>Devlin et al., “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,” 2018. <a href="https://arxiv.org/abs/1810.04805">arxiv.org/abs/1810.04805</a></li>
+  <li>Radford et al., “Improving Language Understanding by Generative Pre-Training,” OpenAI, 2018.</li>
+  <li>Gu &amp; Dao, “Mamba: Linear-Time Sequence Modeling with Selective State Spaces,” 2023. <a href="https://arxiv.org/abs/2312.00752">arxiv.org/abs/2312.00752</a></li>
+</ol>
+
+</div>
+</body>
+</html>

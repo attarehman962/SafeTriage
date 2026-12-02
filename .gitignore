@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+backend/artifacts/
+backend/data/
+backend/work/
+*.db
+node_modules/
+.next/
+safetriage.sarif

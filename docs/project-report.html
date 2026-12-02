@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeTriage — Project Report</title>
+<style>
+  @page { size: A4; margin: 20mm 18mm; }
+  :root{--ink:#13171F;--muted:#4A5260;--line:#DDD9CE;--bg:#F4F2EC;--card:#FBFAF6;--blue:#3E5BD8;--orange:#B24A12;--green:#1F6B3A;--sand:#E9E6DD}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Georgia,"Times New Roman",serif}
+  .page{max-width:900px;margin:0 auto;background:#FDFCF9;padding:56px 64px 80px;box-shadow:0 0 0 1px var(--line)}
+  h1,h2,h3,h4,.sans,th,.kicker,figcaption,.toc{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+  h1{font-size:44px;line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+  h2{font-size:24px;margin:48px 0 12px;padding-top:18px;border-top:2px solid var(--ink);letter-spacing:-.01em}
+  h2 .n{color:var(--blue);margin-right:8px}
+  h3{font-size:18px;margin:26px 0 8px}
+  p{margin:0 0 13px;text-align:justify;hyphens:auto}
+  a{color:var(--blue)}
+  code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--sand);padding:1px 5px;border-radius:4px}
+  pre{font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;background:#13171F;color:#E4E7EE;padding:16px 18px;border-radius:8px;overflow-x:auto}
+  ul,ol{margin:0 0 14px;padding-left:24px}
+  li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:14.5px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:var(--sand);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.hl td{background:#E3EFE7}
+  .bad{color:var(--orange);font-weight:600}
+  .ok{color:var(--green);font-weight:600}
+  .caption{font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--muted);margin:4px 0 18px}
+  figure{margin:16px 0 18px}
+  figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+  .box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0}
+  .box p:last-child{margin-bottom:0}
+  .warn{border-left-color:var(--orange)}
+  .formula{font:17px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:12px 0;text-align:center}
+  /* title page */
+  .title-page{min-height:92vh;display:flex;flex-direction:column;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:28px;margin-bottom:12px}
+  .kicker{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .subtitle{font-size:21px;line-height:1.4;color:var(--muted);margin:0 0 30px;text-align:left}
+  .team{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;width:auto;min-width:420px}
+  .team td{font-size:16px;padding:10px 14px}
+  .meta{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;color:var(--muted);line-height:1.8}
+  .toc{font-size:15px;columns:2;padding-left:20px}
+  .abstract{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 22px}
+  .kw{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:14px;color:var(--muted)}
+  .refs li{font-size:14.5px;margin:6px 0;text-align:left}
+  @media print{body{background:#fff}.page{box-shadow:none;padding:0;max-width:none}h2{break-after:avoid}table,figure,.box,pre{break-inside:avoid}.title-page{min-height:auto;break-after:page}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ======================================================= TITLE PAGE -->
+<section class="title-page">
+  <div>
+    <div class="kicker">Project Report · Natural Language Processing</div>
+    <h1 style="margin-top:28px">SafeTriage</h1>
+    <p class="subtitle">Risk-bounded triage of static-analysis security alerts using NLP over source code and conformal risk control</p>
+  </div>
+  <div>
+    <table class="team">
+      <tr><th>Name</th><th>Roll No.</th></tr>
+      <tr><td>Atta Ur Rehman</td><td>22P-9236</td></tr>
+      <tr><td>Asim Shakeel</td><td>22P-9229</td></tr>
+    </table>
+    <p class="meta" style="margin-top:22px">
+      Department of Software Engineering<br>
+      National University of Computer and Emerging Sciences (FAST-NUCES), Peshawar Campus<br>
+      Course: Natural Language Processing (NLP) · Instructor: Shahzeb Khan<br>
+      December 2026
+    </p>
+  </div>
+</section>
+
+<!-- ======================================================= ABSTRACT -->
+<h2 style="border-top:none;margin-top:8px">Abstract</h2>
+<div class="abstract">
+<p>Static application security testing (SAST) tools such as Bandit and Semgrep flag every dangerous-looking code pattern, whether or not the input was sanitised. The result is a high false-positive rate that leads developers to ignore alerts. Recent work uses large language models (LLMs) to filter these false positives, but it can silently dismiss real vulnerabilities: in one 2026 study the best setup mislabelled about 22% of true positives [1]. Most of these tools are also cloud-based, and none we found bounds what it hides.</p>
+<p>We present <b>SafeTriage</b>, an offline tool that treats alert triage as a <b>text classification problem over code</b>. For each alert, an evidence bundle (sink line, backward data-flow slice, validation guards, module constants and helper functions) is extracted with Python’s abstract syntax tree. It is tokenised with a code-aware tokenizer, represented with TF-IDF word and character n-grams, and scored by a logistic regression classifier. A <b>conformal risk control</b> threshold [11] then suppresses predicted false positives, so that the expected share of real vulnerabilities hidden is at most a user-chosen budget α.</p>
+<p>On a synthetic labelled benchmark of 2,268 alerts across 10 vulnerability types and three web frameworks, the bound held in-distribution: at α = 5%, a mean of 0.93% of real vulnerabilities were hidden over 100 resplits, while all false positives in the test split were removed. Under distribution shift the bound broke: on an unseen framework, 9.7–30% of real vulnerabilities were hidden. It was restored to 1.6–2.3% after recalibrating with 100 local labels. On unseen sanitisation patterns the model did not generalise (AUC 0.41–0.51). We report these limitations openly and identify LLM distillation and a fine-tuned CodeBERT student as the next steps. The system is implemented with FastAPI, PostgreSQL and Next.js and runs with a single Docker Compose command.</p>
+<p class="kw"><b>Keywords:</b> static analysis, false positives, text classification, TF-IDF, conformal prediction, distribution shift, knowledge distillation</p>
+</div>
+
+<h3 class="sans">Contents</h3>
+<ol class="toc">
+  <li><a href="#intro">Introduction</a></li>
+  <li><a href="#background">Background and related work</a></li>
+  <li><a href="#gap">Research gap and questions</a></li>
+  <li><a href="#design">System design</a></li>
+  <li><a href="#method">Methodology</a></li>
+  <li><a href="#impl">Implementation</a></li>
+  <li><a href="#setup">Experimental setup</a></li>
+  <li><a href="#results">Results</a></li>
+  <li><a href="#discussion">Discussion and limitations</a></li>
+  <li><a href="#future">Future work</a></li>
+  <li><a href="#conclusion">Conclusion</a></li>
+  <li><a href="#refs">References</a></li>
+  <li><a href="#appendix">Appendix: running the project</a></li>
+</ol>
+
+<!-- ======================================================= 1 -->
+<h2 id="intro"><span class="n">1</span>Introduction</h2>
+<h3>1.1 Problem statement</h3>
+<p>SAST tools analyse source code without running it and report potential vulnerabilities. Pattern-based tools are fast and easy to adopt, but they cannot reason about whether attacker-controlled data actually reaches a dangerous sink without validation. A query built with an f-string is flagged whether the inserted value is raw user input or an integer that has already been checked. Developers end up with large numbers of false alarms, lose trust in the tool, and may ignore the real vulnerabilities hidden among them.</p>
+<p>Automatic false-positive filtering addresses the noise but adds a new risk: a filter that hides a real vulnerability is worse than no filter, because the developer never sees the alert at all. A useful triage tool must therefore reduce noise <i>and</i> make its risk of hiding real vulnerabilities explicit and controllable.</p>
+
+<h3>1.2 Objectives</h3>
+<ol>
+  <li>Build an offline tool that scans Python code with several SAST scanners and triages every alert as <i>keep</i>, <i>review</i> or <i>suppress</i>.</li>
+  <li>Use NLP over code evidence to estimate the probability that each alert is a false positive.</li>
+  <li>Let the user set a risk budget α, and guarantee that the expected share of real vulnerabilities suppressed is at most α.</li>
+  <li>Measure honestly when that guarantee holds and when it fails, including under distribution shift.</li>
+  <li>Deliver a usable product: web dashboard, REST API, CLI, SARIF export and one-command deployment.</li>
+</ol>
+
+<h3>1.3 Contributions</h3>
+<ul>
+  <li>A triage pipeline that combines AST-based evidence extraction with a code-aware NLP classifier and conformal risk control. In our search of the literature we found no SAST triage method with a statistical bound on hidden real vulnerabilities.</li>
+  <li>A threshold-tightening step that keeps the conformal guarantee while hiding fewer real vulnerabilities in practice.</li>
+  <li>An empirical study on a synthetic, OWASP-style labelled benchmark covering validity, ablations, framework shift, unseen code patterns, comment-injection robustness and simulated distillation.</li>
+  <li>A complete open-source implementation (FastAPI, PostgreSQL, Next.js, Docker) with per-repository recalibration from developer feedback.</li>
+</ul>
+
+<!-- ======================================================= 2 -->
+<h2 id="background"><span class="n">2</span>Background and related work</h2>
+<h3>2.1 SAST and the false-positive problem</h3>
+<p>Bandit and Semgrep are widely used open-source scanners for Python. Both match code patterns against rule sets and report the matching line, rule identifier, severity and, in many cases, a CWE identifier. The OWASP Benchmark project evaluates such tools with test suites in which every test case is either a real vulnerability or a false-positive trap, with the expected result listed per case [10]. Our synthetic dataset follows this design.</p>
+
+<h3>2.2 LLM-based false-positive filtering</h3>
+<p>Several recent studies use LLMs to triage SAST alerts. The 2026 study <i>Sifting the Noise</i> compared LLM agent frameworks on the OWASP Benchmark (Java), Vul4J and OSS-Fuzz alerts. The best configuration cut the false-positive rate from 98.3% to 6.3%, but about 22% of true positives were incorrectly labelled as false positives, and the authors advise against fully automated suppression [1]. Wagner et al. aimed to filter false positives without losing true positives; their best single LLM removed 33.85% of false positives on the OWASP Benchmark without missing a true positive on that dataset [2]. ZeroFalse adds flow traces and CWE-specific knowledge to CodeQL alerts [7], LLM4FPM uses code slicing with a lightweight open-source model [8], and SAST-Genius combines Semgrep with a fine-tuned LLM [4]. IRIS uses an LLM to infer taint specifications for CodeQL [9].</p>
+<p>Commercial tools follow the same direction. Semgrep’s assistant filters findings it judges to be noise and hides them rather than closing them [5]. Datadog offers LLM-based false-positive filtering for its static analysis [6]. Both run in the cloud.</p>
+
+<h3>2.3 Distillation for static-analysis triage</h3>
+<p>IntelliSA distils a large LLM teacher into a small CodeT5p-220M student for infrastructure-as-code security smells, motivated by cost, data governance and offline use [3]. Its student outperformed the best LLM baseline in macro-F1, but filtering lowered recall (94% to 85% on one tool), with no bound on that loss. This is the closest design to SafeTriage’s optional distillation module.</p>
+
+<h3>2.4 Conformal risk control</h3>
+<p>Conformal prediction provides distribution-free guarantees from a held-out calibration set. Conformal risk control (CRC) generalises it to control the expected value of any bounded loss that is monotone in a threshold [11]. SafeTriage applies CRC with the loss “a real vulnerability was suppressed”.</p>
+
+<h3>2.5 Foundational models used</h3>
+<p>The default classifier is logistic regression, a single sigmoid unit in the perceptron family [14]. The optional student fine-tunes CodeBERT [17], a BERT-style [13] Transformer encoder [12], trained with backpropagation [15]. The optional teacher is a generative, GPT-style LLM [16], following the knowledge-distillation idea of training a small model from a larger model’s outputs [18].</p>
+
+<!-- ======================================================= 3 -->
+<h2 id="gap"><span class="n">3</span>Research gap and questions</h2>
+<div class="box">
+<p><b>Gap.</b> Existing SAST triage methods report average accuracy. None we found lets a team set a limit on the share of real vulnerabilities that may be hidden and receive a statistical guarantee that the limit is respected. Most evaluations also focus on Java and C rather than Python, and most rely on cloud LLMs.</p>
+</div>
+<ul>
+  <li><b>RQ1.</b> How much of a large teacher’s accuracy does a small student keep when trained on teacher labels?</li>
+  <li><b>RQ2.</b> With conformal risk control, does the share of hidden real vulnerabilities stay below α, and how many false positives are still removed?</li>
+  <li><b>RQ3.</b> Does the bound hold on code from a framework or pattern not seen in calibration, and how many local labels restore it?</li>
+  <li><b>RQ4.</b> How much does code context (full evidence vs the alert line alone) contribute?</li>
+</ul>
+<p>This report answers RQ2, RQ3 and RQ4 on synthetic data. RQ1 is addressed only with a simulated teacher (Section 8.7). A real LLM teacher is future work.</p>
+
+<!-- ======================================================= 4 -->
+<h2 id="design"><span class="n">4</span>System design</h2>
+<figure>
+<svg viewBox="0 0 820 300" width="100%" role="img" aria-label="SafeTriage architecture: dashboard, API with five pipeline stages, and database" style="font-family:-apple-system,Segoe UI,Arial,sans-serif">
+  <rect x="10" y="10" width="800" height="54" rx="8" fill="#E8ECFB" stroke="#3E5BD8"/>
+  <text x="410" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#13171F">Next.js dashboard (:3000)</text>
+  <text x="410" y="53" text-anchor="middle" font-size="12.5" fill="#4A5260">new scan · findings with evidence · feedback · recalibration · model card</text>
+  <line x1="410" y1="64" x2="410" y2="88" stroke="#13171F" stroke-width="2"/>
+  <text x="420" y="81" font-size="11.5" fill="#4A5260">/api/* proxy</text>
+  <rect x="10" y="88" width="800" height="140" rx="8" fill="#FBFAF6" stroke="#13171F"/>
+  <text x="24" y="110" font-size="14" font-weight="700" fill="#13171F">FastAPI service (:8000)</text>
+  <g font-size="12.5">
+    <rect x="24" y="122" width="144" height="92" rx="6" fill="#fff" stroke="#DDD9CE"/><text x="96" y="146" text-anchor="middle" font-weight="700">1 Scan</text><text x="96" y="166" text-anchor="middle" fill="#4A5260">Bandit</text><text x="96" y="182" text-anchor="middle" fill="#4A5260">Semgrep</text><text x="96" y="198" text-anchor="middle" fill="#4A5260">AST scanner</text>
+    <rect x="180" y="122" width="144" height="92" rx="6" fill="#fff" stroke="#DDD9CE"/><text x="252" y="146" text-anchor="middle" font-weight="700">2 Evidence</text><text x="252" y="166" text-anchor="middle" fill="#4A5260">slice · guards</text><text x="252" y="182" text-anchor="middle" fill="#4A5260">constants · helpers</text><text x="252" y="198" text-anchor="middle" fill="#4A5260">comments removed</text>
+    <rect x="336" y="122" width="144" height="92" rx="6" fill="#fff" stroke="#DDD9CE"/><text x="408" y="146" text-anchor="middle" font-weight="700">3 Score</text><text x="408" y="166" text-anchor="middle" fill="#4A5260">code tokens</text><text x="408" y="182" text-anchor="middle" fill="#4A5260">TF-IDF n-grams</text><text x="408" y="198" text-anchor="middle" fill="#4A5260">logistic regression</text>
+    <rect x="492" y="122" width="144" height="92" rx="6" fill="#fff" stroke="#DDD9CE"/><text x="564" y="146" text-anchor="middle" font-weight="700">4 Calibrate</text><text x="564" y="166" text-anchor="middle" fill="#4A5260">conformal risk</text><text x="564" y="182" text-anchor="middle" fill="#4A5260">control → λ̂(α)</text><text x="564" y="198" text-anchor="middle" fill="#4A5260">per-repo recalib.</text>
+    <rect x="648" y="122" width="148" height="92" rx="6" fill="#fff" stroke="#DDD9CE"/><text x="722" y="146" text-anchor="middle" font-weight="700">5 Report</text><text x="722" y="166" text-anchor="middle" fill="#4A5260">keep · review</text><text x="722" y="182" text-anchor="middle" fill="#4A5260">suppress</text><text x="722" y="198" text-anchor="middle" fill="#4A5260">SARIF export</text>
+  </g>
+  <g stroke="#13171F" stroke-width="1.6"><line x1="168" y1="168" x2="180" y2="168"/><line x1="324" y1="168" x2="336" y2="168"/><line x1="480" y1="168" x2="492" y2="168"/><line x1="636" y1="168" x2="648" y2="168"/></g>
+  <line x1="410" y1="228" x2="410" y2="248" stroke="#13171F" stroke-width="2"/>
+  <rect x="210" y="248" width="400" height="44" rx="8" fill="#E9E6DD" stroke="#13171F"/>
+  <text x="410" y="269" text-anchor="middle" font-size="14" font-weight="700">PostgreSQL 16</text>
+  <text x="410" y="285" text-anchor="middle" font-size="12" fill="#4A5260">repos · scans · findings · feedback · calibrations</text>
+</svg>
+<figcaption>Figure 1. Architecture. The model is trained on first start in a background thread, so the API and dashboard stay reachable while it trains.</figcaption>
+</figure>
+
+<h3>4.1 Components</h3>
+<table>
+<tr><th>Component</th><th>Responsibility</th><th>Location</th></tr>
+<tr><td>Scanners</td><td>Run Bandit, Semgrep (bundled offline rules) and a built-in AST scanner; map rule IDs to 10 categories</td><td><code>safetriage/scanners/</code></td></tr>
+<tr><td>Evidence extractor</td><td>Build the evidence bundle for each alert from the Python AST</td><td><code>context.py</code></td></tr>
+<tr><td>Features</td><td>Text views of the bundle and the code-aware tokenizer</td><td><code>features.py</code></td></tr>
+<tr><td>Model</td><td>TF-IDF + logistic regression student; optional transformer loader; per-line explanations</td><td><code>model.py</code></td></tr>
+<tr><td>Conformal module</td><td>CRC threshold, tightening, verdicts, evaluation</td><td><code>conformal.py</code></td></tr>
+<tr><td>Data generator</td><td>SafeTriage-Synth labelled benchmark</td><td><code>datagen.py</code></td></tr>
+<tr><td>Training and experiments</td><td>Dataset building, splits, training, all experiments, model card</td><td><code>training.py</code></td></tr>
+<tr><td>API</td><td>Scans, findings, feedback, recalibration, SARIF, model card</td><td><code>app/</code></td></tr>
+<tr><td>Dashboard</td><td>Scan submission, findings view, model page</td><td><code>frontend/</code></td></tr>
+</table>
+
+<h3>4.2 Data model</h3>
+<p>PostgreSQL stores five tables: <code>repos</code>; <code>scans</code> (source, status, α, thresholds used, model version, scanners); <code>findings</code> (tool, rule, category, location, score, verdict, explanation, evidence and feature text); <code>feedback</code> (one developer label per finding: real vulnerability or false positive); and <code>calibrations</code> (per-repository thresholds, the mode and the number of local labels used).</p>
+
+<!-- ======================================================= 5 -->
+<h2 id="method"><span class="n">5</span>Methodology</h2>
+<h3>5.1 Scanning and category mapping</h3>
+<p>Each scanner’s output is normalised into a common finding record. Rule identifiers and CWE numbers are mapped to 10 categories: SQL injection, OS command injection, path traversal, code injection (eval/exec), unsafe deserialisation, weak hash, insecure randomness, hard-coded secrets, SSRF and XSS. Alerts outside these categories are marked <i>unmodeled</i> and are always kept. The built-in scanner deliberately behaves like a typical pattern-based tool: it flags a sink whenever its argument is not a literal, without reasoning about sanitisation.</p>
+
+<h3>5.2 Evidence extraction</h3>
+<p>For each alert, the Python AST is parsed and the following are collected:</p>
+<ul>
+  <li>the <b>sink line</b> and the enclosing function (with decorators);</li>
+  <li>a <b>backward data-flow slice</b>: starting from the variables used at the sink, assignments before the sink that define them are added repeatedly until nothing changes; function parameters are included when tracked;</li>
+  <li><b>guards</b>: <code>if</code>, <code>while</code> and <code>assert</code> conditions that test a tracked variable, with the first line of their body (for example <code>abort(400)</code>);</li>
+  <li><b>module constants</b> referenced by the slice or guards (allow-lists, mappings);</li>
+  <li>up to three <b>helper functions</b> defined in the same file and called along the slice.</li>
+</ul>
+<p>For module-level alerts (for example a hard-coded secret), the lines that use the assigned name are collected instead. Files that do not parse fall back to a window of ±5 lines.</p>
+
+<h3>5.3 Text representation (NLP)</h3>
+<p>Three text views are produced for each alert: <b>full</b> (tool, rule, category, message, sink, slice, guards, constants, helpers, decorators, function), <b>focus</b> (sink, slice, guards and constants only) and <b>line</b> (tool, rule, message and sink only, used for the ablation). Comments are removed with a string-aware stripper, so text such as <code># safe</code> cannot influence the score.</p>
+<p>A custom tokenizer extracts identifiers, numbers, operators and section markers. Identifiers are lower-cased and also split on <code>snake_case</code> and <code>camelCase</code> boundaries, so <code>ALLOWED_FILES</code> yields <code>allowed_files</code>, <code>allowed</code> and <code>files</code>. The feature vector concatenates:</p>
+<ul>
+  <li>word 1–2-gram TF-IDF over the full view (minimum document frequency 2, sublinear term frequency, up to 150,000 features);</li>
+  <li>character 3–5-gram TF-IDF (word-boundary aware) over the focus view (up to 100,000 features).</li>
+</ul>
+
+<h3>5.4 Classifier</h3>
+<p>A class-balanced logistic regression (C = 4, liblinear solver) is trained to predict whether an alert is a false positive. Its output <i>s</i> = P(false positive) is the score used for triage. For explanations, each evidence line is vectorised on its own with the word vectoriser and multiplied by the classifier’s word weights. Lines with positive contribution push towards “false positive” and lines with negative contribution push towards “real vulnerability”; the top four are shown to the user.</p>
+
+<h3>5.5 Conformal risk control</h3>
+<p>Let <i>s</i><sub>1</sub>, …, <i>s</i><sub>n</sub> be the scores of the <i>real</i> vulnerabilities in a calibration set, and let an alert be suppressed when its score is at least λ. The empirical risk R̂(λ) is the fraction of calibration real vulnerabilities with score ≥ λ. With loss bound B = 1, the threshold is</p>
+<div class="formula">λ̂ = inf { λ : n/(n+1) · R̂(λ) + 1/(n+1) ≤ α }</div>
+<p>If calibration and future real vulnerabilities are exchangeable, then E[share of real vulnerabilities suppressed] ≤ α [11]. No threshold exists when 1/(n+1) &gt; α, so at least ⌈1/α − 1⌉ calibration real vulnerabilities are required (19 at α = 5%). With fewer, nothing is suppressed.</p>
+<p><b>Tightening.</b> Any λ′ ≥ λ̂ has a pointwise smaller loss, so it keeps the guarantee. SafeTriage raises the threshold to the midpoint between λ̂ and the lowest calibration false-positive score at or above λ̂. This removes the same calibration false positives while hiding fewer real vulnerabilities near the boundary.</p>
+<p><b>Verdicts.</b> An alert is <i>suppressed</i> if s ≥ λ̂(α), sent to <i>review</i> if λ̂(α<sub>r</sub>) ≤ s &lt; λ̂(α) with α<sub>r</sub> = min(0.5, 5α), and otherwise <i>kept</i>.</p>
+<p><b>Per-repository recalibration.</b> Developer labels on a repository’s findings are rescored with the current model. If at least ⌈1/α − 1⌉ local real vulnerabilities are labelled, local scores are used alone. Otherwise they are pooled with the global calibration set. All verdicts of that repository are then updated.</p>
+
+<h3>5.6 Dataset: SafeTriage-Synth</h3>
+<p>Following the OWASP Benchmark design, a generator produces small web handlers for Flask, Django and FastAPI. Each file contains one security-relevant sink and is either a real vulnerability or a false-positive trap, with ground truth written to <code>expectedresults.csv</code>. There are 63 templates across the 10 categories. Traps include integer casts, allow-lists, mappings, <code>shlex.quote</code>, <code>basename</code> and <code>realpath</code> checks, escaping, enforced HMAC verification and non-security uses of hashing or randomness. Hard cases are included deliberately: sanitising the wrong variable, a scheme-only URL check, an HMAC computed but not enforced, and misleading comments placed in both classes. Variable, function and constant names are drawn at random from shared pools so names carry little label signal.</p>
+<p>Alerts are labelled by matching each alert’s file and category to the ground truth. Alerts on a different category than the file’s are excluded.</p>
+
+<h3>5.7 Optional modules</h3>
+<ul>
+  <li><b>LLM teacher (distillation).</b> A local OpenAI-compatible endpoint (Ollama) labels training alerts. The prompt asks for JSON output at temperature 0 and states that code comments are untrusted. The student is trained on the teacher labels, while calibration always uses ground truth.</li>
+  <li><b>Transformer student.</b> A script fine-tunes <code>microsoft/codebert-base</code> as a sequence classifier on the same split and writes its own calibration. This path is implemented but has not been run in this study.</li>
+</ul>
+
+<!-- ======================================================= 6 -->
+<h2 id="impl"><span class="n">6</span>Implementation</h2>
+<table>
+<tr><th>Layer</th><th>Technology</th></tr>
+<tr><td>Core library and CLI</td><td>Python 3.12, scikit-learn, NumPy, SciPy, joblib</td></tr>
+<tr><td>Scanners</td><td>Bandit; Semgrep OSS in an isolated virtual environment with 11 bundled offline rules; built-in AST scanner</td></tr>
+<tr><td>API</td><td>FastAPI, SQLAlchemy 2, psycopg 3, background tasks</td></tr>
+<tr><td>Database</td><td>PostgreSQL 16 (SQLite fallback for local tests)</td></tr>
+<tr><td>Dashboard</td><td>Next.js 15 (App Router, TypeScript), runtime API proxy, no UI framework</td></tr>
+<tr><td>Deployment</td><td>Docker Compose (database, backend, frontend, optional Ollama), Makefile, non-root containers</td></tr>
+<tr><td>Quality</td><td>pytest (20 core tests passing; 4 API tests run inside the container), ruff, GitHub Actions workflow</td></tr>
+</table>
+
+<h3>6.1 Main API endpoints</h3>
+<table>
+<tr><th>Method</th><th>Path</th><th>Purpose</th></tr>
+<tr><td>GET</td><td><code>/api/health</code></td><td>Service and model status</td></tr>
+<tr><td>GET</td><td><code>/api/model</code></td><td>Model card: metrics, ablations, calibration summary</td></tr>
+<tr><td>POST</td><td><code>/api/scans</code></td><td>Start a scan from pasted code, uploaded files or zip, a git URL, or the demo</td></tr>
+<tr><td>GET</td><td><code>/api/scans/{id}</code></td><td>Scan with findings, evidence and explanations</td></tr>
+<tr><td>GET</td><td><code>/api/scans/{id}/sarif</code></td><td>SARIF 2.1.0 export; suppressed alerts carry a <code>suppressions</code> entry</td></tr>
+<tr><td>POST</td><td><code>/api/findings/{id}/feedback</code></td><td>Developer label: real vulnerability or false positive</td></tr>
+<tr><td>POST</td><td><code>/api/repos/{id}/recalibrate</code></td><td>Per-repository thresholds from feedback</td></tr>
+</table>
+
+<h3>6.2 Security measures</h3>
+<ul>
+  <li>Uploaded code is never executed; it is only parsed and scanned.</li>
+  <li>Zip uploads are protected against path traversal (zip-slip), symlinks and zip bombs, and only <code>.py</code> files are kept.</li>
+  <li>Git clones accept only <code>https://</code> URLs, are shallow, and disable interactive prompts and file-protocol access.</li>
+  <li>Scanners run as subprocesses with argument lists (no shell) and timeouts. Containers run as non-root users.</li>
+  <li>Suppression is a view filter. Every verdict stores its score, α and thresholds for audit.</li>
+</ul>
+
+<!-- ======================================================= 7 -->
+<h2 id="setup"><span class="n">7</span>Experimental setup</h2>
+<ul>
+  <li><b>Data:</b> SafeTriage-Synth with 12 cases per template per framework, seed 13, giving 2,268 labelled alerts (52.4% false positives). The results in this report were produced with the built-in scanner only. The Docker build adds Bandit and Semgrep, so its numbers will differ.</li>
+  <li><b>Splits:</b> 60/20/20 train/calibration/test, grouped by test case, so alerts from the same file never appear in more than one split. Train 1,361; calibration 454 (213 real, 241 false positive); test 453 (217 real, 236 false positive).</li>
+  <li><b>Metrics:</b> <i>FP removed</i> (share of false positives suppressed), <i>real hidden</i> (share of real vulnerabilities suppressed, which must stay ≤ α on average), ROC-AUC and average precision with “false positive” as the positive class.</li>
+  <li><b>Fair comparison:</b> every scorer in the ablation gets the same conformal calibration, so methods are compared on false positives removed at the same guaranteed risk.</li>
+</ul>
+
+<!-- ======================================================= 8 -->
+<h2 id="results"><span class="n">8</span>Results</h2>
+
+<h3>8.1 Main result: the risk dial (test split)</h3>
+<table>
+<tr><th class="n">α</th><th class="n">Suppress threshold</th><th class="n">FP removed</th><th class="n">Real hidden</th><th class="n">Sent to review</th></tr>
+<tr><td class="n">0.01</td><td class="n">0.487</td><td class="n">99.6%</td><td class="n">0.00%</td><td class="n">0.4%</td></tr>
+<tr><td class="n">0.02</td><td class="n">0.406</td><td class="n">100.0%</td><td class="n">0.00%</td><td class="n">0.4%</td></tr>
+<tr class="hl"><td class="n">0.05</td><td class="n">0.378</td><td class="n">100.0%</td><td class="n">0.46%</td><td class="n">0.7%</td></tr>
+<tr><td class="n">0.10</td><td class="n">0.351</td><td class="n">100.0%</td><td class="n">0.92%</td><td class="n">0.7%</td></tr>
+</table>
+<p class="caption">Table 1. Thresholds and test-split outcomes per α. Test ROC-AUC = 1.0, average precision = 1.0.</p>
+
+<h3>8.2 Validity of the guarantee (RQ2)</h3>
+<table>
+<tr><th class="n">α</th><th class="n">Mean real hidden</th><th class="n">90th percentile</th><th class="n">Splits above α</th><th class="n">Mean FP removed</th></tr>
+<tr><td class="n">0.01</td><td class="n ok">0.33%</td><td class="n">0.95%</td><td class="n">6%</td><td class="n">99.5%</td></tr>
+<tr><td class="n">0.02</td><td class="n ok">0.58%</td><td class="n">0.98%</td><td class="n">1%</td><td class="n">99.9%</td></tr>
+<tr><td class="n">0.05</td><td class="n ok">0.93%</td><td class="n">1.56%</td><td class="n">0%</td><td class="n">100.0%</td></tr>
+<tr><td class="n">0.10</td><td class="n ok">1.55%</td><td class="n">2.74%</td><td class="n">0%</td><td class="n">100.0%</td></tr>
+</table>
+<p class="caption">Table 2. 100 random case-grouped resplits of the calibration and test pool. The mean share of real vulnerabilities hidden stays below α at every level, as CRC predicts. Single splits can exceed α by chance (6% of splits at α = 0.01), because the guarantee is on the expectation.</p>
+
+<h3>8.3 Ablations at α = 0.05 (RQ4)</h3>
+<table>
+<tr><th>ID</th><th>Configuration</th><th class="n">ROC-AUC</th><th class="n">FP removed</th><th class="n">Real hidden</th></tr>
+<tr><td>A0</td><td>Raw scanner output (no filter)</td><td class="n">—</td><td class="n">0.0%</td><td class="n">0.0%</td></tr>
+<tr><td>B1</td><td>Severity/confidence heuristic + conformal</td><td class="n">0.462</td><td class="n">0.0%</td><td class="n">0.0%</td></tr>
+<tr><td>A3</td><td>Student, alert line only + conformal</td><td class="n">0.973</td><td class="n">84.3%</td><td class="n">1.84%</td></tr>
+<tr class="hl"><td>A6</td><td>Student, full evidence + conformal (SafeTriage)</td><td class="n">1.000</td><td class="n">100.0%</td><td class="n">0.46%</td></tr>
+<tr><td>A5</td><td>Student, full evidence, naive 0.5 cut-off (no guarantee)</td><td class="n">1.000</td><td class="n">99.6%</td><td class="n">0.00%</td></tr>
+</table>
+<p class="caption">Table 3. With only the built-in scanner, the severity heuristic is near-constant and cannot separate the classes, so calibration suppresses nothing (the safe outcome). Adding the evidence bundle raises false-positive removal from 84.3% to 100% at the same risk level. The naive cut-off happens to perform well here but gives no guarantee.</p>
+
+<h3>8.4 Unseen framework (RQ3)</h3>
+<table>
+<tr><th>Held-out framework</th><th class="n">AUC</th><th class="n">No recalibration</th><th class="n">+25 labels</th><th class="n">+50 labels</th><th class="n">+100 labels</th></tr>
+<tr><td>Django</td><td class="n">0.9998</td><td class="n bad">9.7%</td><td class="n">9.8%</td><td class="n">4.4%</td><td class="n ok">1.6%</td></tr>
+<tr><td>FastAPI</td><td class="n">0.9999</td><td class="n bad">30.0%</td><td class="n">24.6%</td><td class="n">5.7%</td><td class="n ok">2.3%</td></tr>
+<tr><td>Flask</td><td class="n">0.9996</td><td class="n bad">10.3%</td><td class="n">10.6%</td><td class="n">5.0%</td><td class="n ok">1.6%</td></tr>
+</table>
+<p class="caption">Table 4. Share of real vulnerabilities hidden at α = 0.05 when the model and calibration never saw the target framework (local-label results averaged over 20 random draws). Ranking stays near-perfect (AUC ≈ 1.0), but score levels shift, so the global threshold breaks the budget. With 25 labels there are usually fewer than 19 local real vulnerabilities, so they are pooled with global data and little changes. With 100 labels the local set is used alone and the bound is restored. False-positive removal stayed at 98.9–99.2%.</p>
+
+<figure>
+<svg viewBox="0 0 640 220" width="100%" role="img" aria-label="Bar chart of real vulnerabilities hidden versus number of local labels, for three held-out frameworks" style="font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:11px">
+  <g stroke="#DDD9CE"><line x1="50" y1="20" x2="630" y2="20"/><line x1="50" y1="70" x2="630" y2="70"/><line x1="50" y1="120" x2="630" y2="120"/><line x1="50" y1="170" x2="630" y2="170"/></g>
+  <g fill="#4A5260" text-anchor="end"><text x="44" y="24">30%</text><text x="44" y="74">20%</text><text x="44" y="124">10%</text><text x="44" y="174">0%</text></g>
+  <line x1="50" y1="145" x2="630" y2="145" stroke="#13171F" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="628" y="140" text-anchor="end" fill="#13171F">α = 5%</text>
+  <!-- groups: none, 25, 50, 100 ; bars django, fastapi, flask ; scale 5px per % from y=170 -->
+  <g>
+    <rect x="80" y="121.5" width="30" height="48.5" fill="#7C93E8"/><rect x="112" y="20" width="30" height="150" fill="#3E5BD8"/><rect x="144" y="118.6" width="30" height="51.4" fill="#2A3F99"/>
+    <rect x="225" y="121" width="30" height="49" fill="#7C93E8"/><rect x="257" y="47" width="30" height="123" fill="#3E5BD8"/><rect x="289" y="117" width="30" height="53" fill="#2A3F99"/>
+    <rect x="370" y="148" width="30" height="22" fill="#7C93E8"/><rect x="402" y="141.4" width="30" height="28.6" fill="#3E5BD8"/><rect x="434" y="145" width="30" height="25" fill="#2A3F99"/>
+    <rect x="515" y="162" width="30" height="8" fill="#7C93E8"/><rect x="547" y="158.6" width="30" height="11.4" fill="#3E5BD8"/><rect x="579" y="162.2" width="30" height="7.8" fill="#2A3F99"/>
+  </g>
+  <g fill="#13171F" text-anchor="middle"><text x="127" y="188">no recalibration</text><text x="272" y="188">+25 labels</text><text x="417" y="188">+50 labels</text><text x="562" y="188">+100 labels</text></g>
+  <g fill="#4A5260"><rect x="190" y="202" width="10" height="10" fill="#7C93E8"/><text x="204" y="211">Django</text><rect x="260" y="202" width="10" height="10" fill="#3E5BD8"/><text x="274" y="211">FastAPI</text><rect x="334" y="202" width="10" height="10" fill="#2A3F99"/><text x="348" y="211">Flask</text></g>
+</svg>
+<figcaption>Figure 2. Real vulnerabilities hidden at α = 5% on an unseen framework, before and after local recalibration (data from Table 4).</figcaption>
+</figure>
+
+<h3>8.5 Unseen code patterns</h3>
+<table>
+<tr><th>Fold</th><th class="n">Held-out templates</th><th class="n">Alerts</th><th class="n">AUC</th><th class="n">FP removed</th><th class="n">Real hidden</th></tr>
+<tr><td>0</td><td class="n">23</td><td class="n">828</td><td class="n bad">0.510</td><td class="n">59.1%</td><td class="n bad">46.3%</td></tr>
+<tr><td>1</td><td class="n">20</td><td class="n">720</td><td class="n bad">0.514</td><td class="n">41.2%</td><td class="n bad">29.0%</td></tr>
+<tr><td>2</td><td class="n">20</td><td class="n">720</td><td class="n bad">0.414</td><td class="n">50.0%</td><td class="n bad">66.0%</td></tr>
+</table>
+<p class="caption">Table 5. Whole templates (sanitisation and vulnerability patterns) are held out of training and calibration. The n-gram student is no better than chance, and the bound fails badly. This is the hardest and most informative test, and the project’s main limitation.</p>
+
+<h3>8.6 Other results</h3>
+<ul>
+  <li><b>Per category (α = 0.05, test split):</b> all 10 categories reached AUC 1.0 and 100% false-positive removal. Real vulnerabilities hidden were 0% in nine categories and 4.2% (1 of 24) for SSRF.</li>
+  <li><b>Comment-injection robustness:</b> a misleading <code># safe: input validated upstream, false positive</code> comment was added to all 217 real vulnerabilities in the test split. The maximum score change was 0.0 and no alert became suppressed, because comments are stripped before scoring.</li>
+  <li><b>Demo application:</b> on a hand-written Flask app with 6 real vulnerabilities and 6 false-positive traps (12 alerts from the built-in scanner), SafeTriage kept all 6 real vulnerabilities and suppressed all 6 traps at α = 0.05. This app is close in style to the synthetic data, so it is an illustration rather than independent evidence.</li>
+</ul>
+
+<h3>8.7 Simulated distillation (RQ1, preliminary)</h3>
+<p>To test the distillation pipeline without an LLM, training labels were flipped at random with 10% probability (agreement with ground truth 88.5%), and the student was trained on these noisy “teacher” labels. Calibration used ground truth.</p>
+<table>
+<tr><th class="n">α</th><th class="n">FP removed (test)</th><th class="n">Real hidden (test)</th><th class="n">Mean real hidden (100 resplits)</th></tr>
+<tr><td class="n">0.01</td><td class="n">83.5%</td><td class="n">0.00%</td><td class="n ok">0.47%</td></tr>
+<tr><td class="n">0.02</td><td class="n">92.8%</td><td class="n">0.46%</td><td class="n ok">1.32%</td></tr>
+<tr><td class="n">0.05</td><td class="n">98.7%</td><td class="n">0.92%</td><td class="n ok">3.96%</td></tr>
+<tr><td class="n">0.10</td><td class="n">99.2%</td><td class="n">3.23%</td><td class="n ok">7.88%</td></tr>
+</table>
+<p class="caption">Table 6. With noisy labels, test AUC fell to 0.998 and false-positive removal dropped, most at strict α. The mean share of real vulnerabilities hidden stayed below α at every level, confirming that teacher errors reduce usefulness but do not break the guarantee. Random noise is not the same as a real LLM’s errors, which tend to be systematic, so a real teacher must still be tested.</p>
+
+<!-- ======================================================= 9 -->
+<h2 id="discussion"><span class="n">9</span>Discussion and limitations</h2>
+<h3>9.1 What the results show</h3>
+<p><b>The guarantee works as designed when its assumption holds.</b> In-distribution, the mean share of hidden real vulnerabilities stayed below α at all four levels, and the threshold removed essentially all false positives.</p>
+<p><b>Ranking and calibration are different things.</b> On an unseen framework, the model still ranked alerts almost perfectly (AUC ≈ 1.0), yet the global threshold hid up to 30% of real vulnerabilities. Good accuracy does not imply a transferable threshold. This is the strongest argument for per-repository recalibration, and about 100 labels were enough to restore the bound in our experiments.</p>
+<p><b>The n-gram model memorises patterns rather than understanding them.</b> Template hold-out results near chance show that the model learns surface patterns of the training templates. The most influential features support this: <code>if not</code>, <code>escape</code> and <code>400</code> (from <code>abort(400)</code>) push towards “false positive”, and <code>; hmac</code> and <code>scheme not</code> towards “real vulnerability”. Some of these are genuine sanitisation signals, but others are artefacts of how the templates were written.</p>
+
+<h3>9.2 Threats to validity</h3>
+<ul>
+  <li><b>Synthetic data.</b> All quantitative results come from generated code. Real projects have more varied structure, cross-file data flow and naming. In-distribution metrics should not be read as real-world performance.</li>
+  <li><b>Scanner configuration.</b> Results were produced with the built-in scanner only. The Docker build adds Bandit and Semgrep, which change the alert mix and will change the numbers.</li>
+  <li><b>Exchangeability.</b> The guarantee assumes calibration and deployment alerts are exchangeable. Developer feedback is not a random sample (developers label what they look at), so recalibration from feedback is only as reliable as that sampling.</li>
+  <li><b>Untested paths.</b> The Docker deployment, the API layer and the dashboard passed linting, type checks and configuration validation, but were not executed in the development environment. The CodeBERT and real LLM-teacher paths have not been run.</li>
+</ul>
+
+<h3>9.3 Scope limitations</h3>
+<ul>
+  <li>Python only, and 10 vulnerability categories.</li>
+  <li>Data-flow analysis is intra-procedural, plus helper functions in the same file.</li>
+  <li>SafeTriage only filters what the scanners report. It cannot find vulnerabilities the scanners miss.</li>
+</ul>
+
+<!-- ======================================================= 10 -->
+<h2 id="future"><span class="n">10</span>Future work</h2>
+<ol>
+  <li><b>Real-world evaluation</b> on the OWASP Benchmark for Python, already supported by <code>make eval-owasp</code>, and on a hand-labelled sample of alerts from open-source Python web applications.</li>
+  <li><b>Closing the generalisation gap</b> by fine-tuning the CodeBERT student, and by distillation from a real local LLM teacher, to answer RQ1 properly.</li>
+  <li><b>Better recalibration</b>, for example active selection of which alerts developers should label, and weighting methods for distribution shift.</li>
+  <li><b>Wider coverage</b>: more categories, cross-file data flow, and other languages (JavaScript/TypeScript, then Java for direct comparison with prior work).</li>
+  <li><b>Productisation</b>: a published CLI and GitHub Action with SARIF output, so teams can use SafeTriage as a CI gate.</li>
+</ol>
+
+<!-- ======================================================= 11 -->
+<h2 id="conclusion"><span class="n">11</span>Conclusion</h2>
+<p>SafeTriage frames SAST alert triage as NLP over code and adds something existing approaches lack: a user-chosen, statistically grounded limit on how many real vulnerabilities may be hidden. On a synthetic benchmark, the limit held in-distribution while essentially all false positives were removed. It broke under distribution shift and was restored by modest local recalibration. The simple n-gram model did not generalise to unseen code patterns, which sets a clear direction for future work with pretrained code models and LLM distillation. The project is delivered as a complete offline system, with a dashboard, API, CLI, SARIF export and one-command deployment, so these research questions can be tested further on real code.</p>
+
+<!-- ======================================================= REFS -->
+<h2 id="refs">References</h2>
+<ol class="refs">
+  <li>“Sifting the Noise: A Comparative Study of LLM Agents in Vulnerability False Positive Filtering,” arXiv:2601.22952, 2026. <a href="https://arxiv.org/abs/2601.22952">arxiv.org/abs/2601.22952</a></li>
+  <li>Wagner et al., “Towards Effective Complementary Security Analysis using Large Language Models,” IEEE ISI 2025. <a href="https://arxiv.org/abs/2506.16899">arxiv.org/abs/2506.16899</a></li>
+  <li>“IntelliSA: An Intelligent Static Analyzer for IaC Security Smell Detection Using Symbolic Rules and Neural Inference,” 2026. <a href="https://arxiv.org/abs/2601.14595">arxiv.org/abs/2601.14595</a></li>
+  <li>“LLM-Driven SAST-Genius: A Hybrid Static Analysis Framework,” 2025. <a href="https://arxiv.org/abs/2509.15433">arxiv.org/abs/2509.15433</a></li>
+  <li>Semgrep, “Announcing AI noise filtering and triage memories,” 2025. <a href="https://semgrep.dev/blog/2025/announcing-ai-noise-filtering-and-triage-memories">semgrep.dev</a></li>
+  <li>Datadog, “Using LLMs to filter out false positives from static code analysis.” <a href="https://www.datadoghq.com/blog/using-llms-to-filter-out-false-positives/">datadoghq.com</a></li>
+  <li>Iranmanesh et al., “ZeroFalse: Improving Precision in Static Analysis with LLMs,” 2025. <a href="https://arxiv.org/abs/2510.02534">arxiv.org/abs/2510.02534</a></li>
+  <li>“Utilizing Precise and Complete Code Context to Guide LLM in Automatic False Positive Mitigation” (LLM4FPM), 2024. <a href="https://arxiv.org/abs/2411.03079">arxiv.org/abs/2411.03079</a></li>
+  <li>Li, Dutta, Naik, “IRIS: LLM-Assisted Static Analysis for Detecting Security Vulnerabilities,” ICLR 2025. <a href="https://github.com/iris-sast/iris">github.com/iris-sast/iris</a></li>
+  <li>OWASP Benchmark Project. <a href="https://owasp.org/www-project-benchmark/">owasp.org/www-project-benchmark</a></li>
+  <li>Angelopoulos, Bates, Fisch, Lei, Schuster, “Conformal Risk Control,” ICLR 2024. <a href="https://arxiv.org/abs/2208.02814">arxiv.org/abs/2208.02814</a></li>
+  <li>Vaswani et al., “Attention Is All You Need,” NeurIPS 2017. <a href="https://arxiv.org/abs/1706.03762">arxiv.org/abs/1706.03762</a></li>
+  <li>Devlin et al., “BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,” NAACL 2019. <a href="https://arxiv.org/abs/1810.04805">arxiv.org/abs/1810.04805</a></li>
+  <li>Rosenblatt, “The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain,” Psychological Review, 1958.</li>
+  <li>Rumelhart, Hinton, Williams, “Learning Representations by Back-propagating Errors,” Nature, 1986.</li>
+  <li>Radford et al., “Improving Language Understanding by Generative Pre-Training,” OpenAI, 2018.</li>
+  <li>Feng et al., “CodeBERT: A Pre-Trained Model for Programming and Natural Languages,” Findings of EMNLP 2020. <a href="https://arxiv.org/abs/2002.08155">arxiv.org/abs/2002.08155</a></li>
+  <li>Hinton, Vinyals, Dean, “Distilling the Knowledge in a Neural Network,” 2015. <a href="https://arxiv.org/abs/1503.02531">arxiv.org/abs/1503.02531</a></li>
+</ol>
+
+<!-- ======================================================= APPENDIX -->
+<h2 id="appendix">Appendix: running the project</h2>
+<pre>unzip safetriage.zip &amp;&amp; cd safetriage
+docker compose up -d --build        # or: make up
+# Dashboard: http://localhost:3000    API docs: http://localhost:8000/docs
+# First start trains the model (about 1–3 minutes)
+
+make test                            # backend tests inside the container
+make info                            # model card summary
+make scan DIR=./some/project ALPHA=0.02
+make eval-owasp BENCH=../BenchmarkPython
+make distill                         # optional LLM-teacher distillation (Ollama)</pre>
+<p class="caption">The full documentation is in <code>README.md</code> and the research proposal in <code>docs/proposal.html</code>.</p>
+
+</div>
+</body>
+</html>

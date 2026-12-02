@@ -1,0 +1,4 @@
+# Optional extras for the transformer student (ml/train_transformer.py).
+# Large download (~2 GB with CUDA wheels). Build with: docker compose build --build-arg INSTALL_ML_EXTRAS=true backend
+torch>=2.3
+transformers>=4.44

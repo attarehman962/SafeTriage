@@ -1,0 +1,176 @@
+# SafeTriage bundled Semgrep rules (offline, no registry login needed).
+# Like most pattern-based SAST rules they flag dangerous sinks without proving
+# that the input is attacker-controlled - the triage model handles that part.
+rules:
+  - id: safetriage-sqli-dynamic-query
+    languages: [python]
+    severity: ERROR
+    message: SQL query built with string formatting or concatenation is passed to execute().
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      safetriage_category: sqli
+      confidence: MEDIUM
+    pattern-either:
+      - pattern: $CUR.execute(f"...", ...)
+      - pattern: $CUR.execute("..." % $X, ...)
+      - pattern: $CUR.execute("..." + $X, ...)
+      - pattern: $CUR.execute("...".format(...), ...)
+      - patterns:
+          - pattern-inside: |
+              $Q = f"..."
+              ...
+          - pattern: $CUR.execute($Q, ...)
+      - patterns:
+          - pattern-inside: |
+              $Q = "..." % $X
+              ...
+          - pattern: $CUR.execute($Q, ...)
+
+  - id: safetriage-cmdi-os-system
+    languages: [python]
+    severity: ERROR
+    message: Shell command executed with a non-literal argument.
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      safetriage_category: cmdi
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: os.system($CMD)
+          - pattern: os.popen($CMD, ...)
+      - pattern-not: os.system("...")
+      - pattern-not: os.popen("...", ...)
+
+  - id: safetriage-cmdi-shell-true
+    languages: [python]
+    severity: WARNING
+    message: subprocess call with shell=True.
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      safetriage_category: cmdi
+      confidence: LOW
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+
+  - id: safetriage-path-open-dynamic
+    languages: [python]
+    severity: WARNING
+    message: File opened with a non-literal path.
+    metadata:
+      cwe: "CWE-22: Path Traversal"
+      safetriage_category: path_traversal
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: open($P, ...)
+          - pattern: send_file($P, ...)
+      - pattern-not: open("...", ...)
+      - pattern-not: send_file("...", ...)
+
+  - id: safetriage-eval-dynamic
+    languages: [python]
+    severity: ERROR
+    message: eval()/exec() on a non-literal expression.
+    metadata:
+      cwe: "CWE-95: Eval Injection"
+      safetriage_category: code_injection
+      confidence: MEDIUM
+    patterns:
+      - pattern-either:
+          - pattern: eval($E)
+          - pattern: exec($E)
+      - pattern-not: eval("...")
+      - pattern-not: exec("...")
+
+  - id: safetriage-deserialization
+    languages: [python]
+    severity: ERROR
+    message: Deserialisation with pickle/yaml.load can execute arbitrary code on untrusted input.
+    metadata:
+      cwe: "CWE-502: Deserialization of Untrusted Data"
+      safetriage_category: deserialization
+      confidence: MEDIUM
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - patterns:
+          - pattern: yaml.load(...)
+          - pattern-not: yaml.load(..., Loader=yaml.SafeLoader, ...)
+          - pattern-not: yaml.load(..., Loader=yaml.CSafeLoader, ...)
+
+  - id: safetriage-weak-hash
+    languages: [python]
+    severity: WARNING
+    message: MD5/SHA1 are not suitable for passwords, tokens or signatures.
+    metadata:
+      cwe: "CWE-328: Use of Weak Hash"
+      safetriage_category: weak_hash
+      confidence: LOW
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+
+  - id: safetriage-weak-random
+    languages: [python]
+    severity: INFO
+    message: The random module is not cryptographically secure; use secrets for tokens.
+    metadata:
+      cwe: "CWE-330: Use of Insufficiently Random Values"
+      safetriage_category: weak_random
+      confidence: LOW
+    patterns:
+      - pattern: random.$F(...)
+      - metavariable-regex:
+          metavariable: $F
+          regex: ^(random|randint|choice|choices|randrange|getrandbits|sample|shuffle|uniform)$
+
+  - id: safetriage-hardcoded-secret
+    languages: [python]
+    severity: WARNING
+    message: Possible hard-coded credential.
+    metadata:
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+      safetriage_category: hardcoded_secret
+      confidence: LOW
+    patterns:
+      - pattern: $NAME = "$VALUE"
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(pass(wd|word)?|pwd|secret|token|api_?key|private_?key).*
+      - metavariable-regex:
+          metavariable: $VALUE
+          regex: .+
+
+  - id: safetriage-ssrf-dynamic-url
+    languages: [python]
+    severity: WARNING
+    message: HTTP request to a non-literal URL.
+    metadata:
+      cwe: "CWE-918: Server-Side Request Forgery"
+      safetriage_category: ssrf
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: requests.$M($URL, ...)
+          - pattern: httpx.$M($URL, ...)
+      - metavariable-regex:
+          metavariable: $M
+          regex: ^(get|post|put|delete|head|patch)$
+      - pattern-not: requests.$M("...", ...)
+      - pattern-not: httpx.$M("...", ...)
+
+  - id: safetriage-xss-markup
+    languages: [python]
+    severity: WARNING
+    message: Markup()/mark_safe()/render_template_string() with a non-literal string.
+    metadata:
+      cwe: "CWE-79: Cross-site Scripting"
+      safetriage_category: xss
+      confidence: LOW
+    patterns:
+      - pattern-either:
+          - pattern: Markup($S)
+          - pattern: mark_safe($S)
+          - pattern: render_template_string($S, ...)
+      - pattern-not: Markup("...")
+      - pattern-not: mark_safe("...")
+      - pattern-not: render_template_string("...", ...)

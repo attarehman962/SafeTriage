@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeTriage — Presentation Script</title>
+<style>
+  :root{--ink:#13171F;--muted:#4A5260;--line:#DDD9CE;--bg:#F4F2EC;--card:#FBFAF6;--blue:#3E5BD8;--orange:#B24A12;--green:#1F6B3A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:48px 24px 96px}
+  header{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:28px}
+  .kicker{font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+  h1{font-size:36px;line-height:1.15;margin:6px 0 8px;letter-spacing:-.02em}
+  h2{font-size:24px;margin:44px 0 6px;letter-spacing:-.01em}
+  h3{font-size:18px;margin:22px 0 6px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+  .pill{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;background:#E9E6DD;border-radius:999px;padding:6px 10px;color:var(--muted)}
+  .say{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:0 10px 10px 0;padding:16px 20px;margin:10px 0}
+  .say p:last-child{margin-bottom:0}
+  .cue{font-size:14px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+  .tips{background:#FFF3DF;border:1px solid #F1D29A;border-radius:10px;padding:14px 18px;margin:18px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:15px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#E9E6DD;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  .concept{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+  .concept h3{margin-top:0}
+  .concept .where{font-size:15px;color:var(--muted)}
+  .concept .viva{font-size:15px;border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+  code{font:14px ui-monospace,Menlo,Consolas,monospace;background:#E9E6DD;padding:1px 5px;border-radius:4px}
+  .toc{columns:2;font-size:15px;padding-left:20px}
+  @media print{body{background:#fff}.wrap{padding:0}.say,.concept{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Presentation script · 7 slides · about 8 minutes</div>
+  <h1>SafeTriage — what to say on each slide</h1>
+  <p class="muted">Atta Ur Rehman (22P-9236) · Asim Shakeel (22P-9229)</p>
+</header>
+
+<div class="tips">
+  <b>How to use this.</b> Read the blue boxes out loud, in your own words where you can. Grey lines are cues for what to point at. Each slide is about one minute; the results slide can take a little longer. The second half of this document summarises the NLP concepts, for questions after the talk.
+</div>
+
+<ol class="toc">
+  <li><a href="#s1">Cover</a></li>
+  <li><a href="#s2">The problem</a></li>
+  <li><a href="#s3">How it works</a></li>
+  <li><a href="#s4">The guarantee</a></li>
+  <li><a href="#s5">Results</a></li>
+  <li><a href="#s6">Implementation</a></li>
+  <li><a href="#s7">Next steps</a></li>
+  <li><a href="#nlp">NLP concepts summary</a></li>
+</ol>
+
+<!-- ================================================================ -->
+<h2 id="s1">Slide 1 — Cover</h2>
+<div class="meta"><span class="pill">~40 seconds</span></div>
+<div class="say">
+<p>Assalam-o-Alaikum and good morning. I am Atta Ur Rehman, and this is my partner Asim Shakeel. Our project is called <b>SafeTriage</b>.</p>
+<p>Security tools that scan code produce a lot of alerts, and most of them are false alarms. SafeTriage uses NLP on source code to hide those false alarms automatically. What makes it different is that it gives a <b>guaranteed limit</b> on how many real vulnerabilities it is allowed to hide.</p>
+<p>It works on Python code, covers 10 common vulnerability types, and runs completely offline, so the code never leaves your machine.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s2">Slide 2 — The problem</h2>
+<div class="meta"><span class="pill">~70 seconds</span></div>
+<div class="say">
+<p>Let me start with the problem.</p>
+<p class="cue">Point to the first card: “Noise”.</p>
+<p>Tools like Bandit and Semgrep work by matching patterns. If they see a dangerous function, like running a shell command or building an SQL query, they raise an alert, even if the input was already checked or cleaned. So developers get hundreds of alerts, most of them are false, and after a while they simply stop reading them. That is dangerous, because the real problems get ignored too.</p>
+<p class="cue">Point to “22%”.</p>
+<p>Researchers have tried using AI and large language models to filter these alerts. A 2026 study found that the best setup removed more than 92% of false positives, which sounds great. But in the same setup, 22% of the <i>real</i> vulnerabilities were also wrongly dismissed.</p>
+<p class="cue">Point to “No limit”.</p>
+<p>And none of the existing tools we found tells you how many real vulnerabilities it might be hiding. Most of them also send your code to a cloud service.</p>
+<p>So our goal was: remove the noise, but never silently hide real vulnerabilities, and let the user decide how much risk is acceptable.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s3">Slide 3 — How it works</h2>
+<div class="meta"><span class="pill">~80 seconds</span></div>
+<div class="say">
+<p>SafeTriage works in five steps.</p>
+<p><b>One, Scan.</b> We run three scanners: Bandit, Semgrep, and our own small scanner built on Python’s syntax tree.</p>
+<p><b>Two, Evidence.</b> For every alert, we collect what a human security reviewer would look at: the flagged line, where its variables came from, any validation checks, and the constants those checks use. We remove all comments, so a comment like “this is safe” cannot trick the model.</p>
+<p><b>Three, Score.</b> An NLP model reads this evidence as text and gives a probability that the alert is a false positive.</p>
+<p><b>Four, Calibrate.</b> A statistical method called conformal risk control decides the cut-off point, based on the risk level the user chooses.</p>
+<p><b>Five, Report.</b> Each alert is marked Keep, Review, or Suppressed, and the results can be exported in SARIF, the standard format that GitHub and IDEs understand.</p>
+<p class="cue">Point to the code example.</p>
+<p>Here is a real example from our demo app. The scanner flags this SQL query because a variable is inserted into it. But two lines above, there is a check that only allows known column names. Our model sees that check, scores the alert as a false positive, and suppresses it.</p>
+<p>One safety rule: only the 10 vulnerability types the model was trained on can ever be suppressed. Anything else is always shown.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s4">Slide 4 — The guarantee</h2>
+<div class="meta"><span class="pill">~70 seconds</span></div>
+<div class="say">
+<p>This is the core idea of the project.</p>
+<p>The user chooses a risk budget called <b>alpha</b>. SafeTriage then guarantees that, on average, the share of real vulnerabilities it hides is at most alpha.</p>
+<p class="cue">Point to the example line.</p>
+<p>For example, with alpha equal to 5%, on average at most 5 out of every 100 real vulnerabilities may be hidden.</p>
+<p><b>How do we get this guarantee?</b> We keep a separate calibration set of known real vulnerabilities. Conformal risk control, a method published at ICLR 2024, uses their scores to pick the lowest cut-off that still keeps the bound.</p>
+<p>It needs enough data: at least 19 real vulnerabilities when alpha is 5%. If there are fewer, SafeTriage suppresses nothing, which is the safe choice.</p>
+<p>And there is one honest condition: the guarantee holds when the new code looks like the calibration data. That is why each project can recalibrate using its own developers’ labels.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s5">Slide 5 — Results</h2>
+<div class="meta"><span class="pill">~90 seconds</span></div>
+<div class="say">
+<p>We tested SafeTriage on a labelled benchmark that we generated, with about 2,268 alerts from Flask, Django and FastAPI code. Each file is either a real vulnerability or a deliberate trap that looks dangerous but is safe.</p>
+<p class="cue">Go down the table row by row.</p>
+<p><b>First row:</b> on code similar to the training data, across 100 random splits, only 0.9% of real vulnerabilities were hidden on average at alpha 5%. So the guarantee holds.</p>
+<p><b>Second row:</b> giving the model the full evidence instead of only the alert line matters: 100% versus 84% of false positives removed, at the same risk level.</p>
+<p><b>Third and fourth rows</b> are the most interesting. When we tested on a web framework the model never saw, the limit broke: 10 to 30% of real vulnerabilities were hidden. But after adding just 100 labels from the new code, it went back to about 2%. This is exactly why per-project recalibration exists.</p>
+<p><b>Fifth row:</b> on sanitisation patterns it never saw, our simple model is no better than chance. We report this honestly. It is the main limitation, and it is our next research step.</p>
+<p><b>Last row:</b> on our demo app, it kept all 6 real vulnerabilities and hid all 6 traps.</p>
+<p>So the takeaway is: on a new codebase, label a sample of alerts and recalibrate before trusting the threshold.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s6">Slide 6 — Implementation</h2>
+<div class="meta"><span class="pill">~60 seconds</span></div>
+<div class="say">
+<p>On the software side, the backend is built with FastAPI and PostgreSQL. It runs the scans in the background, stores the results, and handles developer feedback and recalibration. The dashboard is built with Next.js. The NLP model uses scikit-learn. The whole system starts with a single Docker Compose command, and 20 core tests pass.</p>
+<p>On the research side, the most important foundation is conformal risk control, which gives us the threshold. From the foundational deep-learning papers, Transformer and BERT are used in our optional CodeBERT model, and GPT-style language models are used as an optional teacher that labels training data. Our default model, logistic regression, is essentially a single sigmoid neuron, which connects back to the original perceptron. Our dataset design follows the OWASP Benchmark.</p>
+<p>For safety, uploaded code is never executed, only read and scanned. And suppressed alerts are hidden, never deleted.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="s7">Slide 7 — Next steps</h2>
+<div class="meta"><span class="pill">~50 seconds</span></div>
+<div class="say">
+<p>We have three next steps.</p>
+<p><b>First,</b> a real-world evaluation on the OWASP Benchmark for Python. That is already built in and runs with one command.</p>
+<p><b>Second,</b> closing the gap on unseen code patterns, by training on labels from a local language model and by fine-tuning the CodeBERT model.</p>
+<p><b>Third,</b> shipping it as an offline command-line tool and a CI check that teams can use directly.</p>
+<p>Our project answers three research questions. How close can a small model get to a large language model? Does the alpha bound hold? And does it survive moving to new code? On our benchmark, we have already answered the second and third.</p>
+<p>Thank you. We are happy to take questions.</p>
+</div>
+
+<!-- ================================================================ -->
+<h2 id="nlp">NLP concepts used in this project — summary</h2>
+<p class="muted">The project treats source code as text and applies NLP to it. Here is each concept, where it appears in SafeTriage, and a one-line answer you can give if asked.</p>
+
+<div class="concept">
+<h3>1. Code as natural language</h3>
+<p>Source code has a vocabulary (identifiers, keywords), a grammar, and regular patterns, so NLP methods built for text also work on code.</p>
+<p class="where"><b>In SafeTriage:</b> each alert and its surrounding code are turned into text documents that an NLP classifier reads.</p>
+<p class="viva"><b>If asked:</b> “We frame alert triage as a text classification problem over code.”</p>
+</div>
+
+<div class="concept">
+<h3>2. Text preprocessing and noise removal</h3>
+<p>Cleaning text before modelling. We strip comments from the code.</p>
+<p class="where"><b>In SafeTriage:</b> <code>strip_line_comment</code> removes comments while respecting string literals. This also defends against “prompt injection” comments such as <code># safe</code>: in our test, such a comment changed no score.</p>
+<p class="viva"><b>If asked:</b> “Comments are untrusted, so we remove them before scoring.”</p>
+</div>
+
+<div class="concept">
+<h3>3. Tokenization, with identifier splitting</h3>
+<p>Breaking text into tokens. Code needs a custom tokenizer: identifiers like <code>ALLOWED_FILES</code> or <code>userInput</code> are split into sub-words (<code>allowed</code>, <code>files</code>, <code>user</code>, <code>input</code>), similar to subword tokenization in modern NLP.</p>
+<p class="where"><b>In SafeTriage:</b> <code>code_tokens</code> in <code>features.py</code> keeps both the full token and its parts, so “allowed” is recognised in any variable name.</p>
+<p class="viva"><b>If asked:</b> “Splitting snake_case and camelCase lets the model generalise across different variable names.”</p>
+</div>
+
+<div class="concept">
+<h3>4. Context selection (which text to read)</h3>
+<p>Choosing the most relevant context for a decision, as in reading comprehension or retrieval.</p>
+<p class="where"><b>In SafeTriage:</b> Python’s syntax tree (AST) is used to build an evidence bundle: the flagged line, a backward data-flow slice of its variables, validation guards, module constants, and helper functions. This is a form of syntactic parsing, like parsing sentences in NLP.</p>
+<p class="viva"><b>If asked:</b> “Full evidence beat line-only: 100% vs 84% of false positives removed at α = 5%.”</p>
+</div>
+
+<div class="concept">
+<h3>5. Bag-of-words and n-grams</h3>
+<p>Representing a document by the words and short word sequences it contains. We use word 1–2-grams over the code tokens and character 3–5-grams over the key evidence.</p>
+<p class="where"><b>In SafeTriage:</b> word n-grams capture phrases like <code>not in</code> or <code>shlex quote</code>; character n-grams catch partial names and spelling variants.</p>
+<p class="viva"><b>If asked:</b> “N-grams keep some word order, which matters: ‘not in ALLOWED’ means something different from ‘in ALLOWED’.”</p>
+</div>
+
+<div class="concept">
+<h3>6. TF-IDF weighting</h3>
+<p>Term Frequency × Inverse Document Frequency: a word gets more weight if it is frequent in this document but rare across all documents. We use sublinear (log) term frequency.</p>
+<p class="where"><b>In SafeTriage:</b> common tokens like <code>return</code> get low weight; telling tokens like <code>basename</code>, <code>escape</code> or <code>realpath</code> get high weight.</p>
+<p class="viva"><b>If asked:</b> “TF-IDF turns each evidence bundle into a sparse numeric vector the classifier can use.”</p>
+</div>
+
+<div class="concept">
+<h3>7. Text classification with logistic regression</h3>
+<p>A linear classifier that outputs a probability through the sigmoid function. It is the same as a single neuron (a perceptron with a sigmoid output). We use class balancing because the two classes are not equal in size.</p>
+<p class="where"><b>In SafeTriage:</b> the output is P(false positive) for each alert. It is fast, runs on a CPU, and its weights can be explained.</p>
+<p class="viva"><b>If asked:</b> “We chose a simple, explainable model first, so the contribution comes from the evidence and the calibration, not from model size.”</p>
+</div>
+
+<div class="concept">
+<h3>8. Explainability from feature weights</h3>
+<p>Explaining a prediction by showing which inputs pushed it which way.</p>
+<p class="where"><b>In SafeTriage:</b> each evidence line is scored on its own with the linear model. Lines with positive weight push towards “false positive” (for example an allow-list check); negative ones push towards “real vulnerability” (for example raw request input). The dashboard marks them + and −.</p>
+<p class="viva"><b>If asked:</b> “We don’t use attention for explanations; we use the linear model’s per-line contribution.”</p>
+</div>
+
+<div class="concept">
+<h3>9. Evaluation metrics</h3>
+<p>ROC-AUC measures how well the model ranks false positives above real ones (0.5 = chance, 1.0 = perfect). Average precision is a related ranking metric. Our task metrics are: share of false positives removed, and share of real vulnerabilities hidden.</p>
+<p class="where"><b>In SafeTriage:</b> all results are on held-out test data, split by test case, so near-duplicate alerts never appear in both training and test (no data leakage).</p>
+<p class="viva"><b>If asked:</b> “We split by case, not by alert, to avoid leakage between the three scanners’ alerts on the same file.”</p>
+</div>
+
+<div class="concept">
+<h3>10. Calibration and uncertainty (conformal risk control)</h3>
+<p>Not an NLP method itself, but applied on top of the NLP model’s scores. It turns a score into a decision with a statistical guarantee.</p>
+<p class="where"><b>In SafeTriage:</b> using real vulnerabilities in a calibration set, it picks the threshold λ̂ so that the expected share of real vulnerabilities hidden is ≤ α.</p>
+<p class="viva"><b>If asked:</b> “The guarantee is on the expected rate and needs the new data to be exchangeable with the calibration data.”</p>
+</div>
+
+<div class="concept">
+<h3>11. Distribution shift and domain adaptation</h3>
+<p>Models trained on one kind of text often perform worse on another (a new domain). This is a central problem in applied NLP.</p>
+<p class="where"><b>In SafeTriage:</b> we test it directly: holding out a whole framework, and holding out whole code patterns. Recalibration with about 100 local labels is our adaptation step.</p>
+<p class="viva"><b>If asked:</b> “Ranking stayed good on the new framework, but the threshold did not transfer. Recalibration fixed it.”</p>
+</div>
+
+<div class="concept">
+<h3>12. Knowledge distillation and weak supervision (optional module)</h3>
+<p>A large “teacher” model labels data, and a small “student” model learns from those labels. The labels are noisy, which is called weak supervision.</p>
+<p class="where"><b>In SafeTriage:</b> <code>make distill</code> asks a local GPT-style LLM (through Ollama) to judge training alerts, then trains our student on its labels. Calibration still uses the true labels, so teacher mistakes cannot break the guarantee.</p>
+<p class="viva"><b>If asked:</b> “With about 12% wrong teacher labels in our test, the bound still held; only false-positive removal dropped a little.”</p>
+</div>
+
+<div class="concept">
+<h3>13. Pretrained Transformers and fine-tuning (optional module)</h3>
+<p>BERT-style models are pretrained on large text corpora with self-attention, then fine-tuned for a task. CodeBERT is pretrained on code.</p>
+<p class="where"><b>In SafeTriage:</b> <code>ml/train_transformer.py</code> fine-tunes CodeBERT on the same data split and calibrates it the same way. It is optional and needs a GPU.</p>
+<p class="viva"><b>If asked:</b> “This is our planned fix for the unseen-pattern weakness, because pretrained models understand code meaning better than n-grams.”</p>
+</div>
+
+<div class="concept">
+<h3>14. Prompting a large language model</h3>
+<p>Giving an LLM instructions and input in a structured prompt, and asking for structured output.</p>
+<p class="where"><b>In SafeTriage:</b> the teacher prompt asks for a JSON answer (<code>real</code> or <code>false_positive</code> plus a reason), uses temperature 0 for consistent answers, and explicitly tells the model that code comments are untrusted.</p>
+<p class="viva"><b>If asked:</b> “The LLM is only used offline to label training data; it is never in the live decision path.”</p>
+</div>
+
+<h3>One-paragraph summary</h3>
+<div class="say">
+<p>SafeTriage treats security alerts as a text classification problem over source code. A custom tokenizer splits code identifiers into sub-words, comments are removed, and an evidence bundle is extracted with the Python syntax tree. The text is converted to TF-IDF word and character n-gram features, and a logistic regression classifier predicts the probability that each alert is a false positive. Conformal risk control then turns these probabilities into a threshold with a guaranteed bound on hidden real vulnerabilities. Optional modules add knowledge distillation from a GPT-style LLM teacher and a fine-tuned BERT-style CodeBERT model, aimed at the project’s main open problem: generalising to unseen code patterns.</p>
+</div>
+
+</div>
+</body>
+</html>
